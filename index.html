@@ -35,12 +35,11 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Шапка на всю ширину */
     header {
       width: 100%;
       background: var(--bg);
       border-bottom: 2px solid var(--brand);
-      padding: 16px 24px;
+      padding: 14px 24px;
       position: sticky;
       top: 0;
       z-index: 50;
@@ -54,15 +53,13 @@
     .brand-block {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .logo-badge {
-      font-weight: 900;
-      font-size: 26px;
-      letter-spacing: 1px;
-      color: var(--brand);
-      line-height: 1;
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
     }
 
     .header-title {
@@ -88,10 +85,9 @@
       color: #fff;
     }
 
-    /* Основной контейнер на весь экран */
     main {
       width: 100%;
-      padding: 20px 24px 140px;
+      padding: 20px 24px 150px;
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
@@ -141,7 +137,6 @@
       display: inline-block;
     }
 
-    /* Переключатель режима расчёта */
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -170,7 +165,6 @@
       box-shadow: 0 2px 8px rgba(242, 92, 25, 0.3);
     }
 
-    /* Сетка полей */
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -184,9 +178,9 @@
     }
 
     @media (max-width: 640px) {
-      header { padding: 14px 16px; }
+      header { padding: 12px 14px; }
       .header-title { font-size: 15px; }
-      main { padding: 14px 14px 150px; }
+      main { padding: 14px 14px 160px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
 
@@ -218,10 +212,9 @@
       border-color: var(--brand);
     }
 
-    /* Чекбоксы и чипы */
     .toggle-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 10px;
       margin-top: 10px;
     }
@@ -237,7 +230,7 @@
       user-select: none;
       transition: 0.15s;
       background: #fff;
-      font-size: 14px;
+      font-size: 13.5px;
     }
 
     .check-item:hover {
@@ -253,7 +246,6 @@
       flex-shrink: 0;
     }
 
-    /* Блок тёплого пола */
     .warm-floor-box {
       margin-top: 12px;
       padding: 12px;
@@ -277,7 +269,15 @@
       margin-top: 6px;
     }
 
-    /* Кнопки управления комнатами */
+    .info-pill {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--brand-light);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
     .btn-add-room {
       width: 100%;
       padding: 14px;
@@ -307,7 +307,6 @@
       cursor: pointer;
     }
 
-    /* Плавающая нижняя панель итогов */
     .bottom-bar {
       position: fixed;
       bottom: 0;
@@ -328,7 +327,7 @@
     .totals-group {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -346,7 +345,7 @@
     }
 
     .total-val {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 700;
       color: var(--text);
     }
@@ -380,7 +379,7 @@
         gap: 10px;
       }
       .totals-group {
-        gap: 14px;
+        gap: 12px;
         width: 100%;
         justify-content: space-between;
       }
@@ -393,7 +392,6 @@
       }
     }
 
-    /* Модальные окна */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -412,7 +410,7 @@
     .modal {
       background: #fff;
       width: 100%;
-      max-width: 640px;
+      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
       border-radius: 16px;
@@ -446,7 +444,7 @@
       padding: 14px;
       font-size: 13px;
       white-space: pre-wrap;
-      max-height: 260px;
+      max-height: 290px;
       overflow-y: auto;
       margin-bottom: 16px;
     }
@@ -477,17 +475,21 @@
 
   <header>
     <div class="brand-block">
-      <div class="logo-badge">DOMI</div>
+      <!-- Фирменный изометрический логотип Доми -->
+      <svg class="brand-logo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Логотип Доми">
+        <polygon points="16,28 24,23 50,38 50,82 42,87 16,72" fill="#F25C19"/>
+        <polygon points="50,12 58,7 84,22 84,66 76,71 50,56" fill="#F25C19"/>
+      </svg>
       <div class="header-title">Ремонт квартир и домов от команды Доми</div>
     </div>
-    <button class="btn-price" onclick="openModal('priceModal')">⚙ Настроить прайс</button>
+    <button class="btn-price" onclick="openModal('priceModal')">⚙ Прайс и нормы расхода</button>
   </header>
 
   <main>
     <!-- БЛОК 1: Общие параметры объекта -->
     <section class="card full-span">
       <div class="card-header">
-        <div class="card-title"><span class="dot"></span>Общие параметры объекта</div>
+        <div class="card-title"><span class="dot"></span>Общие параметры объекта и инженерия</div>
       </div>
 
       <div class="mode-switch">
@@ -513,7 +515,29 @@
         </div>
       </div>
 
-      <div class="toggle-grid" style="margin-top: 16px;">
+      <div class="grid-3" style="margin-top: 14px;">
+        <div class="field">
+          <label for="waterHeaterType">Водонагреватель</label>
+          <select id="waterHeaterType" onchange="recalc()">
+            <option value="none">Не требуется</option>
+            <option value="flow">Проточный водонагреватель (5 000 + 7 000 ₽)</option>
+            <option value="boiler50">Бойлер 50 л с обвязкой (8 500 + 30 000 ₽)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="doorType">Межкомнатные двери (тип монтажа)</label>
+          <select id="doorType" onchange="recalc()">
+            <option value="standard">Стандартные двери</option>
+            <option value="hidden">Двери скрытого монтажа (+ укрытие полов)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="windowsCount">Кол-во окон на укрытие (шт)</label>
+          <input type="number" id="windowsCount" value="3" min="0" step="1" oninput="recalc()" />
+        </div>
+      </div>
+
+      <div class="toggle-grid" style="margin-top: 14px;">
         <label class="check-item">
           <input type="checkbox" id="hasPlaster" onchange="recalc()" />
           <span>Есть штукатурка от застройщика</span>
@@ -527,12 +551,12 @@
           <span>Замена входной двери</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" id="leakProtection" onchange="recalc()" />
-          <span>Система защиты от протечек</span>
+          <input type="checkbox" id="waterFilter" onchange="recalc()" />
+          <span>Магистральные фильтры (2 шт. + монтаж)</span>
         </label>
         <label class="check-item">
-          <input type="checkbox" id="waterFilter" onchange="recalc()" />
-          <span>Магистральная фильтрация воды</span>
+          <input type="checkbox" id="leakProtection" onchange="recalc()" />
+          <span>Система защиты от протечек</span>
         </label>
       </div>
 
@@ -540,36 +564,39 @@
       <div id="quickOptionsBox" style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);">
         <div class="grid-3">
           <div class="field">
-            <label>Отделка стен (везде)</label>
+            <label>Отделка стен (жилые зоны)</label>
             <select id="quickWall" onchange="recalc()">
-              <option value="wallpaper">Обои под ключ</option>
-              <option value="paint">Покраска стен (со стеклохолстом)</option>
+              <option value="wallpaper">Стены под обои под ключ (2 400 ₽/м²)</option>
+              <option value="paint">Стены под покраску (3 100 ₽/м²)</option>
             </select>
           </div>
           <div class="field">
-            <label>Напольное покрытие</label>
+            <label>Напольное покрытие (основное)</label>
             <select id="quickFloor" onchange="recalc()">
-              <option value="laminate">Ламинат</option>
-              <option value="spc">Кварцвинил (SPC)</option>
-              <option value="engboard">Инженерная доска</option>
+              <option value="laminate">Ламинат (1 100 раб + 2 200 мат +10%)</option>
+              <option value="spc">Кварцвинил + наливной пол (1 250 + 2 735 +10%)</option>
+              <option value="engboard">Инженерная доска + наливной (1 800 + 5 000 +10%)</option>
+              <option value="porcelain">Керамогранит (3 120 раб + 2 160 мат +10%)</option>
             </select>
           </div>
           <div class="field">
             <label>Потолок</label>
             <select id="quickCeiling" onchange="recalc()">
-              <option value="stretch">Натяжной потолок</option>
-              <option value="gkl">Гипсокартон (ГКЛ) под покраску</option>
-              <option value="loft">Лофт (бетон / открытая проводка)</option>
+              <option value="stretch">Натяжной потолок под ключ (2 500 ₽/м²)</option>
+              <option value="gkl">ГКЛ потолок (3 350 раб + 1 000 мат +10%)</option>
+              <option value="loft">Лофт потолок (850 ₽/м²)</option>
             </select>
           </div>
         </div>
       </div>
+
+      <div class="info-pill" id="liveTechInfo">
+        Расчётные параметры: —
+      </div>
     </section>
 
-    <!-- БЛОК 2: Конструктор комнат (показывается всегда для санузла/кухни/балкона или полностью в детальном режиме) -->
-    <div id="roomsContainer" class="full-span" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
-      <!-- Карточки комнат генерируются через JS -->
-    </div>
+    <!-- БЛОК 2: Конструктор комнат -->
+    <div id="roomsContainer" class="full-span" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;"></div>
 
     <div id="addRoomWrapper" class="full-span">
       <button class="btn-add-room" onclick="addLivingRoom()">+ Добавить жилую комнату</button>
@@ -588,7 +615,7 @@
         <span class="total-val" id="resWork">0 ₽</span>
       </div>
       <div class="total-item">
-        <span class="total-label">Материалы</span>
+        <span class="total-label">Материалы (+10% запас)</span>
         <span class="total-val" id="resMat">0 ₽</span>
       </div>
       <div class="total-item">
@@ -599,11 +626,11 @@
     <button class="btn-order" onclick="openOrderModal()">Заказать ремонт</button>
   </div>
 
-  <!-- Модальное окно оформления заявки -->
+  <!-- Модальное окно заявки -->
   <div id="orderModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 style="font-size: 18px;">Заявка на ремонт — Доми</h3>
+        <h3 style="font-size: 18px;">Смета и заявка — Команда Доми</h3>
         <button class="modal-close" onclick="closeModal('orderModal')">×</button>
       </div>
       <div class="summary-box" id="orderSummaryText"></div>
@@ -618,7 +645,7 @@
         </div>
       </div>
       <div class="grid-2">
-        <button class="btn-price" style="padding: 12px; font-size: 14px;" onclick="copySummary()">📋 Скопировать смету</button>
+        <button class="btn-price" style="padding: 12px; font-size: 14px;" onclick="copySummary()">📋 Скопировать расчёт</button>
         <button class="btn-order" style="padding: 12px; font-size: 14px;" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
       </div>
     </div>
@@ -632,7 +659,7 @@
         <button class="modal-close" onclick="closeModal('priceModal')">×</button>
       </div>
       <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
-        Укажите ваши базовые цены за работу и материалы. Данные сохраняются автоматически на этом устройстве.
+        Базовые расценки до применения коэффициента запаса 10% на материалы. Изменения сохраняются автоматически.
       </p>
       <table class="price-table">
         <thead>
@@ -652,45 +679,64 @@
   </div>
 
   <script>
-    // Базовый прайс-лист (Работа / Материал) — легко редактируется в интерфейсе
+    // Запас 10% на материалы
+    const MAT_RESERVE = 1.10;
+
+    // Расценки по вашим данным (Работа и Базовый материал до +10% запаса)
     const DEFAULT_PRICES = {
-      screed:       { name: 'Стяжка пола (м²)', work: 900, mat: 1100 },
-      levelFloor:   { name: 'Наливной пол при готовой стяжке (м²)', work: 450, mat: 550 },
-      plaster:      { name: 'Штукатурка стен (м² стены)', work: 850, mat: 650 },
-      puttyBase:    { name: 'Базовая шпаклёвка по готовой штукатурке (м²)', work: 400, mat: 300 },
-      wallpaper:    { name: 'Поклейка обоев + подготовка (м² стены)', work: 750, mat: 950 },
-      paint:        { name: 'Покраска стен + стеклохолст (м² стены)', work: 1450, mat: 1200 },
-      tileWall:     { name: 'Укладка плитки на стены в с/у (м² стены)', work: 2400, mat: 2200 },
-      laminate:     { name: 'Укладка ламината + подложка (м²)', work: 650, mat: 1600 },
-      spc:          { name: 'Укладка кварцвинила SPC (м²)', work: 750, mat: 2400 },
-      engboard:     { name: 'Укладка инженерной доски на клей (м²)', work: 1500, mat: 4800 },
-      tileFloor:    { name: 'Укладка керамогранита на пол (м²)', work: 2200, mat: 2100 },
-      stretch:      { name: 'Натяжной потолок под ключ (м²)', work: 600, mat: 900 },
-      gkl:          { name: 'Потолок ГКЛ под покраску (м²)', work: 2100, mat: 1800 },
-      loft:         { name: 'Потолок Лофт / обеспыливание (м²)', work: 700, mat: 400 },
-      electricPt:   { name: 'Электроточка (розетка/выключатель, шт)', work: 1100, mat: 950 },
-      warmFloor:    { name: 'Тёплый пол + терморегулятор (м² пятна)', work: 1600, mat: 3200 },
-      balconyInsul: { name: 'Утепление балкона комплексное (м²)', work: 3500, mat: 4200 },
-      door:         { name: 'Замена входной двери + откосы (шт)', work: 7500, mat: 35000 },
-      leakProt:     { name: 'Система защиты от протечек (компл)', work: 6000, mat: 22000 },
-      waterFilter:  { name: 'Магистральная фильтрация воды (компл)', work: 5000, mat: 16000 },
+      screed:          { name: 'Стяжка пола под ключ (м²)', work: 850, mat: 650, reserve: false },
+      plaster:         { name: 'Штукатурка стен по стенам (м²)', work: 750, mat: 450, reserve: false },
+      wallpaper:       { name: 'Стены под обои под ключ (м² стены)', work: 1500, mat: 900, reserve: false },
+      paint:           { name: 'Стены под покраску (м² стены)', work: 2050, mat: 1050, reserve: false },
+      porcelain:       { name: 'Керамогранит (укладка 3120 + плитка 1800 + мат 360)', work: 3120, mat: 2160, reserve: true },
+      laminate:        { name: 'Ламинат (грунтовка/укладка 1100 + мат 2200)', work: 1100, mat: 2200, reserve: true },
+      spc:             { name: 'Кварцвинил + наливной пол (1250 раб + 2735 мат)', work: 1250, mat: 2735, reserve: true },
+      engboard:        { name: 'Инженерная доска + наливной (1800 раб + 5000 мат)', work: 1800, mat: 5000, reserve: true },
+      stretch:         { name: 'Натяжной потолок под ключ (м²)', work: 1300, mat: 1200, reserve: false },
+      gkl:             { name: 'ГКЛ потолок (3350 раб под ключ + 1000 мат)', work: 3350, mat: 1000, reserve: true },
+      loft:            { name: 'Лофт потолок (м²)', work: 550, mat: 300, reserve: false },
+      // Утепление балкона
+      balconyInsul:    { name: 'Балкон: грунтовка 100 + утепление 600 + мат 535 (м² пов-ти)', work: 700, mat: 535, reserve: true },
+      balconyScreed:   { name: 'Балкон: стяжка пола под ключ (м²)', work: 950, mat: 650, reserve: false },
+      balconyPlaster:  { name: 'Балкон: штукатурка стен с сеткой (м² стены)', work: 600, mat: 350, reserve: false },
+      // Электрика (Лемана ПРО / Бауцентр, Systeme Electric)
+      elecPointWork:   { name: 'Электрика: вывод кабеля (650) + подрозетник/отв (800)', work: 1450, mat: 220, reserve: false },
+      junctionBox:     { name: 'Распаечная коробка + клеммы (1 шт на 4 точки)', work: 350, mat: 280, reserve: false },
+      cable25:         { name: 'Кабель ВВГнг-LS 3х2.5 (м.п., Лемана ПРО/Бауцентр)', work: 0, mat: 135, reserve: true },
+      cable15:         { name: 'Кабель ВВГнг-LS 3х1.5 (м.п., Лемана ПРО/Бауцентр)', work: 0, mat: 88, reserve: true },
+      panelInstall:    { name: 'Установка электрощита (шт)', work: 3500, mat: 3200, reserve: false },
+      panelModule:     { name: 'Сборка щита (700) + автомат Systeme Electric (модуль)', work: 700, mat: 750, reserve: false },
       // Сантехника
-      bath:         { name: 'Ванна с установкой и экраном (шт)', work: 9000, mat: 28000 },
-      showerReady:  { name: 'Готовый душевой поддон + ограждение (шт)', work: 10000, mat: 32000 },
-      showerTile:   { name: 'Душевой поддон из плитки + трап + стекло', work: 24000, mat: 36000 },
-      toiletFloor:  { name: 'Унитаз напольный с установкой (шт)', work: 4500, mat: 14000 },
-      toiletInst:   { name: 'Инсталляция + зашивка + чаша (компл)', work: 12000, mat: 34000 },
-      sinkBath:     { name: 'Раковина с тумбой в ванной (шт)', work: 4500, mat: 18000 },
-      hygienic:     { name: 'Гигиенический душ скрытого монтажа (шт)', work: 5500, mat: 11000 },
-      washer:       { name: 'Выводы и подключение стиральной машины', work: 3500, mat: 2500 },
-      sinkKitchen:  { name: 'Мойка на кухне + смеситель (монтаж)', work: 4000, mat: 15000 },
-      dishwasher:   { name: 'Выводы и подключение посудомойки', work: 3500, mat: 2500 }
+      plumbPoint:      { name: 'Точка воды или канализации (2600 раб + 3000 мат)', work: 2600, mat: 3000, reserve: false },
+      plumbChase:      { name: 'Комплекс штробления под сантехнику (объект)', work: 6000, mat: 0, reserve: false },
+      waterNode:       { name: 'Водораздельный узел базовый (объект)', work: 6000, mat: 5000, reserve: false },
+      heaterFlow:      { name: 'Проточный водонагреватель (5000 уст + 7000 прибор)', work: 5000, mat: 7000, reserve: false },
+      heaterBoiler:    { name: 'Бойлер 50 л с обвязкой (8500 уст + 30000 прибор)', work: 8500, mat: 30000, reserve: false },
+      waterFilter:     { name: 'Магистральные фильтры 2 шт (5000 уст + 12000 фильтры)', work: 5000, mat: 12000, reserve: false },
+      leakProt:        { name: 'Система защиты от протечек (компл)', work: 6000, mat: 22000, reserve: false },
+      // Приборы сантехники (установка)
+      bathInstall:     { name: 'Установка ванны (шт)', work: 6000, mat: 2500, reserve: false },
+      showerReady:     { name: 'Установка готового душевого поддона (шт)', work: 7500, mat: 2500, reserve: false },
+      showerTile:      { name: 'Душевой поддон из плитки + трап (компл)', work: 18000, mat: 14000, reserve: true },
+      toiletFloor:     { name: 'Установка напольного унитаза (шт)', work: 3500, mat: 1000, reserve: false },
+      toiletInst:      { name: 'Монтаж инсталляции + зашивка (шт)', work: 8500, mat: 4500, reserve: false },
+      sinkInstall:     { name: 'Установка раковины / мойки со смесителем (шт)', work: 3500, mat: 1500, reserve: false },
+      hygienicInstall: { name: 'Монтаж гигиенического душа (шт)', work: 4500, mat: 2000, reserve: false },
+      applianceHookup: { name: 'Подключение стиральной / посудомоечной машины', work: 2500, mat: 1000, reserve: false },
+      // Сплит-системы
+      splitSystem:     { name: 'Сплит-система + трасса (18500 монтаж + 22500 сплит)', work: 18500, mat: 22500, reserve: false },
+      // Тёплый пол и двери
+      warmFloor:       { name: 'Тёплый пол + терморегулятор (м² пятна)', work: 1600, mat: 3200, reserve: false },
+      door:            { name: 'Замена входной двери + откосы (шт)', work: 7500, mat: 35000, reserve: false },
+      // Фоновое укрытие
+      coverDoor:       { name: 'Укрытие входной двери под ключ (шт)', work: 4000, mat: 2000, reserve: false },
+      coverWindow:     { name: 'Укрытие окна плёнкой/скотчем (шт)', work: 800, mat: 450, reserve: false },
+      coverFloor:      { name: 'Укрытие полов (150 раб + 100 мат +10% за м²)', work: 150, mat: 100, reserve: true }
     };
 
-    let prices = JSON.parse(localStorage.getItem('domi_prices_v1')) || JSON.parse(JSON.stringify(DEFAULT_PRICES));
-    let calcMode = 'quick'; // 'quick' | 'detailed'
+    let prices = JSON.parse(localStorage.getItem('domi_prices_v2')) || JSON.parse(JSON.stringify(DEFAULT_PRICES));
+    let calcMode = 'quick';
 
-    // Структура комнат
     let rooms = [
       {
         id: 'kitchen',
@@ -698,9 +744,10 @@
         title: 'Кухня',
         area: 12,
         wall: 'paint',
-        floor: 'spc',
+        floor: 'porcelain',
         ceiling: 'stretch',
         sockets: 10,
+        split: false,
         warmFloor: false,
         warmArea: 4,
         plumbing: {
@@ -715,7 +762,7 @@
         title: 'Коридор / Прихожая',
         area: 7,
         wall: 'paint',
-        floor: 'spc',
+        floor: 'porcelain',
         ceiling: 'stretch',
         sockets: 5,
         warmFloor: false,
@@ -726,15 +773,15 @@
         type: 'bathroom',
         title: 'Санузел (совмещённый)',
         area: 5,
-        wall: 'tileWall',
-        floor: 'tileFloor',
+        wall: 'porcelain',
+        floor: 'porcelain',
         ceiling: 'stretch',
         sockets: 4,
         warmFloor: true,
         warmArea: 2.5,
         plumbing: {
-          bathType: 'bath', // 'none' | 'bath' | 'showerReady' | 'showerTile'
-          toiletType: 'toiletInst', // 'none' | 'toiletFloor' | 'toiletInst'
+          bathType: 'bath',
+          toiletType: 'toiletInst',
           sinkBath: true,
           hygienic: true,
           washer: true
@@ -746,8 +793,8 @@
         title: 'Туалет (отдельный)',
         hidden: true,
         area: 2,
-        wall: 'tileWall',
-        floor: 'tileFloor',
+        wall: 'porcelain',
+        floor: 'porcelain',
         ceiling: 'stretch',
         sockets: 1,
         warmFloor: false,
@@ -764,7 +811,7 @@
         title: 'Балкон / Лоджия',
         area: 4,
         wall: 'paint',
-        floor: 'tileFloor',
+        floor: 'porcelain',
         ceiling: 'stretch',
         sockets: 2,
         insulation: false,
@@ -780,6 +827,7 @@
         floor: 'laminate',
         ceiling: 'stretch',
         sockets: 8,
+        split: true,
         warmFloor: false,
         warmArea: 4
       }
@@ -819,6 +867,7 @@
         floor: 'laminate',
         ceiling: 'stretch',
         sockets: 7,
+        split: false,
         warmFloor: false,
         warmArea: 3
       });
@@ -852,11 +901,10 @@
       const addBtnWrap = document.getElementById('addRoomWrapper');
       container.innerHTML = '';
 
-      // В быстром режиме показываем только специальные зоны (Кухня, Санузел/Туалет, Балкон) для выбора сантехники и утепления
       const visibleRooms = rooms.filter(r => {
         if (r.hidden) return false;
         if (calcMode === 'quick') {
-          return ['kitchen', 'bathroom', 'toilet', 'balcony'].includes(r.type);
+          return ['kitchen', 'bathroom', 'toilet', 'balcony', 'living'].includes(r.type);
         }
         return true;
       });
@@ -868,16 +916,17 @@
         card.className = 'card';
 
         const isWet = r.type === 'bathroom' || r.type === 'toilet';
-        const showAreaAndFinish = calcMode === 'detailed' || r.type === 'balcony';
+        const hasPorcelainFloor = isWet || r.type === 'balcony' || r.type === 'kitchen' || r.type === 'corridor';
+        const showAreaAndSockets = calcMode === 'detailed' || r.type === 'balcony';
 
         let html = `
           <div class="card-header">
             <div class="card-title"><span class="dot"></span>${r.title}</div>
-            ${r.type === 'living' ? `<button class="btn-remove" onclick="removeRoom('${r.id}')">Удалить</button>` : ''}
+            ${r.type === 'living' && calcMode === 'detailed' ? `<button class="btn-remove" onclick="removeRoom('${r.id}')">Удалить</button>` : ''}
           </div>
         `;
 
-        if (showAreaAndFinish) {
+        if (showAreaAndSockets) {
           html += `
             <div class="grid-2" style="margin-bottom: 12px;">
               <div class="field">
@@ -885,7 +934,7 @@
                 <input type="number" value="${r.area}" min="0" step="0.5" oninput="updateRoomField('${r.id}', 'area', parseFloat(this.value) || 0)" />
               </div>
               <div class="field">
-                <label>Электроточки (розетки/выкл, шт)</label>
+                <label>Электроточки (шт)</label>
                 <input type="number" value="${r.sockets}" min="0" step="1" oninput="updateRoomField('${r.id}', 'sockets', parseInt(this.value) || 0)" />
               </div>
             </div>
@@ -898,15 +947,15 @@
               <div class="field">
                 <label>Стены</label>
                 <select onchange="updateRoomField('${r.id}', 'wall', this.value)">
-                  ${isWet ? `<option value="tileWall" ${r.wall === 'tileWall' ? 'selected' : ''}>Плитка / Керамогранит</option>` : ''}
-                  <option value="wallpaper" ${r.wall === 'wallpaper' ? 'selected' : ''}>Обои</option>
+                  ${isWet ? `<option value="porcelain" ${r.wall === 'porcelain' ? 'selected' : ''}>Керамогранит / плитка</option>` : ''}
+                  <option value="wallpaper" ${r.wall === 'wallpaper' ? 'selected' : ''}>Обои под ключ</option>
                   <option value="paint" ${r.wall === 'paint' ? 'selected' : ''}>Покраска стен</option>
                 </select>
               </div>
               <div class="field">
                 <label>Пол</label>
                 <select onchange="updateRoomField('${r.id}', 'floor', this.value)">
-                  ${isWet || r.type === 'balcony' || r.type === 'kitchen' ? `<option value="tileFloor" ${r.floor === 'tileFloor' ? 'selected' : ''}>Плитка / Керамогранит</option>` : ''}
+                  ${hasPorcelainFloor ? `<option value="porcelain" ${r.floor === 'porcelain' ? 'selected' : ''}>Керамогранит</option>` : ''}
                   <option value="laminate" ${r.floor === 'laminate' ? 'selected' : ''}>Ламинат</option>
                   <option value="spc" ${r.floor === 'spc' ? 'selected' : ''}>Кварцвинил (SPC)</option>
                   <option value="engboard" ${r.floor === 'engboard' ? 'selected' : ''}>Инженерная доска</option>
@@ -916,20 +965,30 @@
                 <label>Потолок</label>
                 <select onchange="updateRoomField('${r.id}', 'ceiling', this.value)">
                   <option value="stretch" ${r.ceiling === 'stretch' ? 'selected' : ''}>Натяжной потолок</option>
-                  <option value="gkl" ${r.ceiling === 'gkl' ? 'selected' : ''}>ГКЛ под покраску</option>
-                  <option value="loft" ${r.ceiling === 'loft' ? 'selected' : ''}>Лофт</option>
+                  <option value="gkl" ${r.ceiling === 'gkl' ? 'selected' : ''}>ГКЛ потолок</option>
+                  <option value="loft" ${r.ceiling === 'loft' ? 'selected' : ''}>Лофт потолок</option>
                 </select>
               </div>
             </div>
           `;
         }
 
-        // Опция утепления для балкона
+        // Опция сплит-системы для кухни и жилых комнат
+        if (r.type === 'kitchen' || r.type === 'living') {
+          html += `
+            <label class="check-item" style="margin-bottom: 10px;">
+              <input type="checkbox" ${r.split ? 'checked' : ''} onchange="updateRoomField('${r.id}', 'split', this.checked)" />
+              <span>Сплит-система + закладка трассы (18 500 раб + 22 500 сплит)</span>
+            </label>
+          `;
+        }
+
+        // Опция комплексного утепления для балкона
         if (r.type === 'balcony') {
           html += `
             <label class="check-item" style="margin-bottom: 10px;">
               <input type="checkbox" ${r.insulation ? 'checked' : ''} onchange="updateRoomField('${r.id}', 'insulation', this.checked)" />
-              <span>Утепление балкона (пеноплекс, пароизоляция, обшивка)</span>
+              <span>Утепление балкона (пол, стены, потолок + стяжка и штукатурка)</span>
             </label>
           `;
         }
@@ -937,19 +996,19 @@
         // Сантехника для кухни
         if (r.type === 'kitchen') {
           html += `
-            <label style="display:block; margin-top: 8px;">Сантехника и подключение на кухне:</label>
+            <label style="display:block; margin-top: 6px;">Точки сантехники на кухне:</label>
             <div class="toggle-grid">
               <label class="check-item">
                 <input type="checkbox" ${r.plumbing.sinkKitchen ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'sinkKitchen', this.checked)" />
-                <span>Раковина на кухне</span>
+                <span>Раковина на кухне (2 вода + 1 кан.)</span>
               </label>
               <label class="check-item">
                 <input type="checkbox" ${r.plumbing.dishwasher ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'dishwasher', this.checked)" />
-                <span>Посудомоечная машина</span>
+                <span>Посудомойка (1 вода + 1 кан.)</span>
               </label>
               <label class="check-item">
                 <input type="checkbox" ${r.plumbing.washer ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'washer', this.checked)" />
-                <span>Стиральная машина (на кухне)</span>
+                <span>Стиральная машина (1 вода + 1 кан.)</span>
               </label>
             </div>
           `;
@@ -960,11 +1019,11 @@
           const bathTypeSelect = document.getElementById('bathroomType').value;
           const showToiletInMain = (r.type === 'bathroom' && bathTypeSelect === 'combined') || r.type === 'toilet';
 
-          html += `<div class="grid-2" style="margin-top: 10px;">`;
+          html += `<div class="grid-2" style="margin-top: 8px;">`;
           if (r.type === 'bathroom') {
             html += `
               <div class="field">
-                <label>Зона душа / ванны</label>
+                <label>Зона душа / ванны (2 вода + 1 кан.)</label>
                 <select onchange="updatePlumbing('${r.id}', 'bathType', this.value)">
                   <option value="bath" ${r.plumbing.bathType === 'bath' ? 'selected' : ''}>Ванна</option>
                   <option value="showerReady" ${r.plumbing.bathType === 'showerReady' ? 'selected' : ''}>Душевой поддон готовый</option>
@@ -977,7 +1036,7 @@
           if (showToiletInMain) {
             html += `
               <div class="field">
-                <label>Унитаз</label>
+                <label>Унитаз (1 вода + 1 кан.)</label>
                 <select onchange="updatePlumbing('${r.id}', 'toiletType', this.value)">
                   <option value="toiletInst" ${r.plumbing.toiletType === 'toiletInst' ? 'selected' : ''}>Инсталляция</option>
                   <option value="toiletFloor" ${r.plumbing.toiletType === 'toiletFloor' ? 'selected' : ''}>Унитаз напольный</option>
@@ -992,23 +1051,23 @@
             <div class="toggle-grid">
               <label class="check-item">
                 <input type="checkbox" ${r.plumbing.sinkBath ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'sinkBath', this.checked)" />
-                <span>Раковина с тумбой</span>
+                <span>Раковина (2 вода + 1 кан.)</span>
               </label>
               <label class="check-item">
                 <input type="checkbox" ${r.plumbing.hygienic ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'hygienic', this.checked)" />
-                <span>Гигиенический душ</span>
+                <span>Гиг. душ (2 вода + 1 кан.)</span>
               </label>
               ${r.type === 'bathroom' ? `
                 <label class="check-item">
                   <input type="checkbox" ${r.plumbing.washer ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'washer', this.checked)" />
-                  <span>Стиральная машина</span>
+                  <span>Стиральная машина (1 вода + 1 кан.)</span>
                 </label>
               ` : ''}
             </div>
           `;
         }
 
-        // Тёплый пол в каждой комнате
+        // Тёплый пол
         html += `
           <div class="warm-floor-box">
             <div class="warm-floor-row">
@@ -1039,85 +1098,182 @@
       const hasPlaster = document.getElementById('hasPlaster').checked;
       const hasScreed = document.getElementById('hasScreed').checked;
       const replaceDoor = document.getElementById('replaceDoor').checked;
-      const leakProtection = document.getElementById('leakProtection').checked;
+      const waterHeater = document.getElementById('waterHeaterType').value;
       const waterFilter = document.getElementById('waterFilter').checked;
+      const leakProtection = document.getElementById('leakProtection').checked;
+      const doorType = document.getElementById('doorType').value;
+      const windowsCount = parseInt(document.getElementById('windowsCount').value) || 0;
       const ceilingHeight = parseFloat(document.getElementById('ceilingHeight').value) || 2.7;
       const bathMode = document.getElementById('bathroomType').value;
 
       function addCost(key, qty = 1) {
         if (!prices[key] || qty <= 0) return;
-        workSum += prices[key].work * qty;
-        matSum += prices[key].mat * qty;
+        const item = prices[key];
+        const matMultiplier = item.reserve ? MAT_RESERVE : 1;
+        workSum += item.work * qty;
+        matSum += (item.mat * matMultiplier) * qty;
       }
 
-      // Общеквартирные опции
+      // 1. Входная дверь и фоновое укрытие двери + окон
       if (replaceDoor) addCost('door', 1);
-      if (leakProtection) addCost('leakProt', 1);
+      addCost('coverDoor', 1);
+      addCost('coverWindow', windowsCount);
+
+      // 2. Водонагреватели, фильтры, защита от протечек
+      if (waterHeater === 'flow') addCost('heaterFlow', 1);
+      if (waterHeater === 'boiler50') addCost('heaterBoiler', 1);
       if (waterFilter) addCost('waterFilter', 1);
+      if (leakProtection) addCost('leakProt', 1);
 
       let displayArea = 0;
+      let totalSockets = 0;
+      let totalPlumbPoints = 0;
+      let hasEngBoard = false;
+
+      // Подсчёт сантехточек по комнате
+      function countAndAddPlumbing(r) {
+        if (!r.plumbing) return;
+        if (r.type === 'kitchen') {
+          if (r.plumbing.sinkKitchen) {
+            totalPlumbPoints += 3; // 2 вода + 1 кан
+            addCost('sinkInstall', 1);
+          }
+          if (r.plumbing.dishwasher) {
+            totalPlumbPoints += 2; // 1 вода + 1 кан
+            addCost('applianceHookup', 1);
+          }
+          if (r.plumbing.washer) {
+            totalPlumbPoints += 2; // 1 вода + 1 кан
+            addCost('applianceHookup', 1);
+          }
+        }
+        if (r.type === 'bathroom' || r.type === 'toilet') {
+          if (r.type === 'bathroom' && r.plumbing.bathType && r.plumbing.bathType !== 'none') {
+            totalPlumbPoints += 3; // 2 вода + 1 кан
+            if (r.plumbing.bathType === 'bath') addCost('bathInstall', 1);
+            if (r.plumbing.bathType === 'showerReady') addCost('showerReady', 1);
+            if (r.plumbing.bathType === 'showerTile') addCost('showerTile', 1);
+          }
+          const showToilet = (r.type === 'bathroom' && bathMode === 'combined') || r.type === 'toilet';
+          if (showToilet && r.plumbing.toiletType && r.plumbing.toiletType !== 'none') {
+            totalPlumbPoints += 2; // 1 вода + 1 кан
+            addCost(r.plumbing.toiletType, 1);
+          }
+          if (r.plumbing.sinkBath) {
+            totalPlumbPoints += 3; // 2 вода + 1 кан
+            addCost('sinkInstall', 1);
+          }
+          if (r.plumbing.hygienic) {
+            totalPlumbPoints += 3; // 2 вода + 1 кан
+            addCost('hygienicInstall', 1);
+          }
+          if (r.type === 'bathroom' && r.plumbing.washer) {
+            totalPlumbPoints += 2; // 1 вода + 1 кан
+            addCost('applianceHookup', 1);
+          }
+        }
+      }
 
       if (calcMode === 'quick') {
         const totalArea = parseFloat(document.getElementById('totalArea').value) || 0;
         displayArea = totalArea;
 
-        // Коэффициент площади стен от площади пола (с учётом высоты потолков)
         const wallArea = totalArea * (ceilingHeight * 0.95);
         const qWall = document.getElementById('quickWall').value;
         const qFloor = document.getElementById('quickFloor').value;
         const qCeiling = document.getElementById('quickCeiling').value;
 
-        // Черновые
-        addCost(hasScreed ? 'levelFloor' : 'screed', totalArea);
-        addCost(hasPlaster ? 'puttyBase' : 'plaster', wallArea);
+        if (qFloor === 'engboard') hasEngBoard = true;
 
-        // Чистовые
+        // Черновые работы (если от застройщика нет)
+        if (!hasScreed) addCost('screed', totalArea);
+        if (!hasPlaster) addCost('plaster', wallArea);
+
+        // Чистовая отделка
         addCost(qWall, wallArea);
         addCost(qFloor, totalArea);
         addCost(qCeiling, totalArea);
 
-        // Ориентировочно 0.65 электроточки на 1 м² в быстром режиме
-        addCost('electricPt', Math.round(totalArea * 0.65));
+        totalSockets = Math.round(totalArea * 0.65);
 
-        // Учитываем сантехнику, балкон и тёплые полы из карточек
         rooms.forEach(r => {
           if (r.hidden) return;
-          if (r.type === 'balcony' && r.insulation) addCost('balconyInsul', r.area);
+          if (r.type === 'balcony' && r.insulation) {
+            const bWallArea = r.area > 0 ? (4 * Math.sqrt(r.area) * ceilingHeight * 0.85) : 0;
+            const bTotalInsulArea = r.area * 2 + bWallArea; // пол + потолок + стены
+            addCost('balconyInsul', bTotalInsulArea);
+            addCost('balconyScreed', r.area);
+            addCost('balconyPlaster', bWallArea);
+          }
           if (r.warmFloor) addCost('warmFloor', r.warmArea);
-          calcRoomPlumbing(r, bathMode, addCost);
+          if ((r.type === 'kitchen' || r.type === 'living') && r.split) addCost('splitSystem', 1);
+          countAndAddPlumbing(r);
         });
       } else {
-        // Детальный расчёт по каждой комнате
         rooms.forEach(r => {
           if (r.hidden) return;
           const area = r.area || 0;
           displayArea += area;
+          if (r.floor === 'engboard') hasEngBoard = true;
 
-          // Периметр комнаты ~ 4 * sqrt(area), площадь стен = периметр * высота * 0.85 (вычет проёмов)
           const wallArea = area > 0 ? (4 * Math.sqrt(area) * ceilingHeight * 0.85) : 0;
 
-          // Черновая подготовка пола и стен
-          addCost(hasScreed ? 'levelFloor' : 'screed', area);
-          if (r.wall !== 'tileWall') {
-            addCost(hasPlaster ? 'puttyBase' : 'plaster', wallArea);
+          if (r.type === 'balcony' && r.insulation) {
+            // Утепление балкона: пол + потолок + стены + стяжка пола + штукатурка стен с сеткой
+            const bTotalInsulArea = area * 2 + wallArea;
+            addCost('balconyInsul', bTotalInsulArea);
+            addCost('balconyScreed', area);
+            addCost('balconyPlaster', wallArea);
+          } else {
+            if (!hasScreed) addCost('screed', area);
+            if (!hasPlaster && r.wall !== 'porcelain') addCost('plaster', wallArea);
           }
 
-          // Чистовая отделка комнаты
           addCost(r.wall, wallArea);
           addCost(r.floor, area);
           addCost(r.ceiling, area);
 
-          // Электроточки
-          addCost('electricPt', r.sockets || 0);
-
-          // Балкон и тёплые полы
-          if (r.type === 'balcony' && r.insulation) addCost('balconyInsul', area);
+          totalSockets += (r.sockets || 0);
           if (r.warmFloor) addCost('warmFloor', r.warmArea || 0);
-
-          // Сантехника
-          calcRoomPlumbing(r, bathMode, addCost);
+          if ((r.type === 'kitchen' || r.type === 'living') && r.split) addCost('splitSystem', 1);
+          countAndAddPlumbing(r);
         });
       }
+
+      // Фоновое укрытие полов при выборе инженерной доски или дверей скрытого монтажа
+      const needFloorCover = hasEngBoard || doorType === 'hidden';
+      if (needFloorCover && displayArea > 0) {
+        addCost('coverFloor', displayArea);
+      }
+
+      // Расчёт сантехнических точек + штробление + водораздельный узел
+      if (totalPlumbPoints > 0) {
+        addCost('plumbPoint', totalPlumbPoints);
+        addCost('plumbChase', 1);
+        addCost('waterNode', 1);
+      }
+
+      // Расчёт электрики: точки, распаечные коробки, кабель 3х2.5 и 3х1.5, щиток Systeme Electric
+      const junctionBoxes = Math.ceil(totalSockets / 4);
+      const cable25Meters = Math.round(totalSockets * 6.5); // до +10% запаса в addCost
+      const cable15Meters = Math.round(displayArea * 1.4); // до +10% запаса в addCost
+      const shieldModules = Math.max(12, 8 + Math.ceil(totalSockets / 4));
+
+      addCost('elecPointWork', totalSockets);
+      addCost('junctionBox', junctionBoxes);
+      addCost('cable25', cable25Meters);
+      addCost('cable15', cable15Meters);
+      addCost('panelInstall', 1);
+      addCost('panelModule', shieldModules);
+
+      // Обновление информационной плашки по расходу
+      document.getElementById('liveTechInfo').innerHTML = `
+        <strong>Инженерный расчёт:</strong>
+        Сантехточек: <b>${totalPlumbPoints} шт.</b> |
+        Электроточек: <b>${totalSockets} шт.</b> (коробки: ${junctionBoxes} шт., щит: ${shieldModules} мод.) |
+        Кабель с запасом 10%: <b>3×2.5 ≈ ${Math.round(cable25Meters * MAT_RESERVE)} м</b>, <b>3×1.5 ≈ ${Math.round(cable15Meters * MAT_RESERVE)} м</b> |
+        Укрытие полов: <b>${needFloorCover ? 'Включено (' + displayArea.toFixed(0) + ' м²)' : 'Не требуется'}</b>
+      `;
 
       const fmt = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
       document.getElementById('resArea').textContent = displayArea.toFixed(1).replace('.0', '') + ' м²';
@@ -1126,57 +1282,39 @@
       document.getElementById('resTotal').textContent = fmt(workSum + matSum);
     }
 
-    function calcRoomPlumbing(r, bathMode, addCost) {
-      if (!r.plumbing) return;
-      if (r.type === 'kitchen') {
-        if (r.plumbing.sinkKitchen) addCost('sinkKitchen', 1);
-        if (r.plumbing.dishwasher) addCost('dishwasher', 1);
-        if (r.plumbing.washer) addCost('washer', 1);
-      }
-      if (r.type === 'bathroom' || r.type === 'toilet') {
-        if (r.type === 'bathroom' && r.plumbing.bathType && r.plumbing.bathType !== 'none') {
-          addCost(r.plumbing.bathType, 1);
-        }
-        const showToilet = (r.type === 'bathroom' && bathMode === 'combined') || r.type === 'toilet';
-        if (showToilet && r.plumbing.toiletType && r.plumbing.toiletType !== 'none') {
-          addCost(r.plumbing.toiletType, 1);
-        }
-        if (r.plumbing.sinkBath) addCost('sinkBath', 1);
-        if (r.plumbing.hygienic) addCost('hygienic', 1);
-        if (r.type === 'bathroom' && r.plumbing.washer) addCost('washer', 1);
-      }
-    }
-
-    // Модальное окно заявки
     function openOrderModal() {
       const area = document.getElementById('resArea').textContent;
       const work = document.getElementById('resWork').textContent;
       const mat = document.getElementById('resMat').textContent;
       const total = document.getElementById('resTotal').textContent;
+      const techText = document.getElementById('liveTechInfo').textContent.trim();
 
       let lines = [
-        `РАСЧЁТ РЕМОНТА — КОМАНДА ДОМИ`,
-        `Режим: ${calcMode === 'quick' ? 'По общей площади' : 'Детальный по комнатам'}`,
-        `Площадь: ${area}`,
+        `ПРЕДВАРИТЕЛЬНАЯ СМЕТА — КОМАНДА ДОМИ`,
+        `Режим расчёта: ${calcMode === 'quick' ? 'По общей площади' : 'Детальный по комнатам'}`,
+        `Общая площадь: ${area}`,
         `Санузел: ${document.getElementById('bathroomType').value === 'combined' ? 'Совмещённый' : 'Раздельный'}`,
-        `Штукатурка от застройщика: ${document.getElementById('hasPlaster').checked ? 'Да' : 'Нет'}`,
-        `Стяжка от застройщика: ${document.getElementById('hasScreed').checked ? 'Да' : 'Нет'}`,
-        `Замена входной двери: ${document.getElementById('replaceDoor').checked ? 'Да' : 'Нет'}`,
+        `Штукатурка / Стяжка от застройщика: ${document.getElementById('hasPlaster').checked ? 'Да' : 'Нет'} / ${document.getElementById('hasScreed').checked ? 'Да' : 'Нет'}`,
+        `Двери: ${document.getElementById('doorType').value === 'hidden' ? 'Скрытого монтажа' : 'Стандартные'}`,
         `-----------------------------------`
       ];
 
       rooms.filter(r => !r.hidden).forEach(r => {
+        if (calcMode === 'quick' && r.type === 'living') return;
         let info = `• ${r.title}`;
         if (calcMode === 'detailed' || r.type === 'balcony') info += ` (${r.area} м²)`;
+        if (r.split) info += ` | Сплит-система`;
         if (r.warmFloor) info += ` | Тёплый пол: ${r.warmArea} м²`;
-        if (r.type === 'balcony' && r.insulation) info += ` | Утепление`;
+        if (r.type === 'balcony' && r.insulation) info += ` | Утепление балкона`;
         lines.push(info);
       });
 
       lines.push(`-----------------------------------`);
+      lines.push(techText);
+      lines.push(`-----------------------------------`);
       lines.push(`Работы: ${work}`);
-      lines.push(`Материалы: ${mat}`);
-      lines.push(`ИТОГО: ${total}`);
+      lines.push(`Материалы (с запасом 10%): ${mat}`);
+      lines.push(`ИТОГО ОРИЕНТИРОВОЧНО: ${total}`);
 
       document.getElementById('orderSummaryText').textContent = lines.join('\n');
       openModal('orderModal');
@@ -1197,7 +1335,6 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
-    // Настройка прайс-листа
     function renderPriceTable() {
       const tbody = document.getElementById('priceTableBody');
       tbody.innerHTML = '';
@@ -1205,7 +1342,7 @@
         const item = prices[key];
         const tr = document.createElement('tr');
         tr.innerHTML = `
-          <td>${item.name}</td>
+          <td>${item.name} ${item.reserve ? '<span style="color:#F25C19;font-size:11px;">(+10% мат)</span>' : ''}</td>
           <td><input type="number" value="${item.work}" oninput="updatePrice('${key}', 'work', this.value)" /></td>
           <td><input type="number" value="${item.mat}" oninput="updatePrice('${key}', 'mat', this.value)" /></td>
         `;
@@ -1215,13 +1352,13 @@
 
     function updatePrice(key, field, val) {
       prices[key][field] = parseFloat(val) || 0;
-      localStorage.setItem('domi_prices_v1', JSON.stringify(prices));
+      localStorage.setItem('domi_prices_v2', JSON.stringify(prices));
       recalc();
     }
 
     function resetPrices() {
       prices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
-      localStorage.removeItem('domi_prices_v1');
+      localStorage.removeItem('domi_prices_v2');
       renderPriceTable();
       recalc();
     }
@@ -1235,7 +1372,6 @@
       document.getElementById(id).classList.remove('open');
     }
 
-    // Инициализация
     renderRooms();
     recalc();
   </script>
