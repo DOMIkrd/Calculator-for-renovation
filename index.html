@@ -68,6 +68,35 @@
       color: var(--text);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .header-btn {
+      text-decoration: none;
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btn:hover {
+      background: var(--brand);
+      color: #fff;
+      border-color: var(--brand);
+    }
+
     main {
       width: 100%;
       padding: 20px 24px 140px;
@@ -174,6 +203,7 @@
     @media (max-width: 640px) {
       header { padding: 12px 14px; }
       .header-title { font-size: 15px; }
+      .header-btn { padding: 7px 11px; font-size: 12.5px; }
       main { padding: 14px 14px 150px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; }
     }
@@ -375,6 +405,23 @@
       color: #fff;
     }
 
+    .btn-messenger {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .btn-messenger:hover {
+      background: var(--brand-hover);
+    }
+
     @media (max-width: 640px) {
       .bottom-bar {
         padding: 12px 14px;
@@ -446,9 +493,35 @@
       padding: 14px;
       font-size: 13.5px;
       white-space: pre-wrap;
-      max-height: 300px;
+      max-height: 260px;
       overflow-y: auto;
       margin-bottom: 16px;
+    }
+
+    .review-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .review-author {
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .review-meta {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .review-text {
+      font-size: 13.5px;
+      color: var(--text);
     }
 
     .hidden {
@@ -466,6 +539,11 @@
         <polygon points="50,12 58,7 84,22 84,66 76,71 50,56" fill="#F25C19"/>
       </svg>
       <div class="header-title">Ремонт квартир и домов от команды Доми</div>
+    </div>
+
+    <div class="header-actions">
+      <a href="https://t.me/DOMIREMRU" target="_blank" rel="noopener noreferrer" class="header-btn">Telegram Канал</a>
+      <button type="button" class="header-btn" onclick="openModal('reviewsModal')">Наши отзывы</button>
     </div>
   </header>
 
@@ -637,18 +715,49 @@
           <input type="text" id="clientName" placeholder="Например, Алексей" />
         </div>
         <div class="field">
-          <label>Телефон / WhatsApp / Telegram</label>
+          <label>Телефон / WhatsApp / MAX</label>
           <input type="text" id="clientPhone" placeholder="+7 (999) 000-00-00" />
         </div>
       </div>
+      <div style="margin-bottom: 12px;">
+        <button type="button" class="btn-secondary" style="width: 100%;" onclick="copySummary()">📋 Скопировать состав расчёта</button>
+      </div>
       <div class="grid-2">
-        <button class="btn-secondary" onclick="copySummary()">📋 Скопировать состав</button>
-        <button class="btn-order" style="padding: 12px; font-size: 14px;" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
+        <button type="button" class="btn-messenger" onclick="sendWhatsApp()">Написать в WhatsApp</button>
+        <button type="button" class="btn-messenger" onclick="sendMax()">Написать в MAX</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно отзывов -->
+  <div id="reviewsModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 18px;">Отзывы клиентов — Команда Доми</h3>
+        <button class="modal-close" onclick="closeModal('reviewsModal')">×</button>
+      </div>
+      <div class="review-item">
+        <div class="review-author">Дмитрий и Анна, ЖК «Символ»</div>
+        <div class="review-meta">58 м² · Квартирный ремонт под ключ</div>
+        <div class="review-text">Смета на замере совпала с итогом, по каждому этапу присылали фотоотчёты. Санузел с плиткой и инсталляцией сделали аккуратно и в срок.</div>
+      </div>
+      <div class="review-item">
+        <div class="review-author">Сергей, 2-комнатная квартира</div>
+        <div class="review-meta">52 м² · Квартирный ремонт под ключ</div>
+        <div class="review-text">Помогли разобраться с материалами, убрали всё после этапов работ. Въехали без лишних переделок.</div>
+      </div>
+      <div class="review-item">
+        <div class="review-author">Елена, студия + спальня</div>
+        <div class="review-meta">44 м² · Квартирный ремонт под ключ</div>
+        <div class="review-text">Удобно, что сразу просчитали электрику, двери и плинтусы. Мастера на связи, отвечают по делу.</div>
       </div>
     </div>
   </div>
 
   <script>
+    const WHATSAPP_URL = 'https://wa.me/message/72DOYIHJIPTHF1';
+    const MAX_URL = 'https://max.ru/u/f9LHodD0cOJSgrXKv7XDoWsbxvdlXUgGUiiWfVsTkZUf_DSQwM8JmqNeewc';
+
     const MAT_RESERVE = 1.10;
     const QUICK_WALL_FACTOR = 145 / (52 * 2.7);
     const SOCKET_HEIGHT_FROM_FLOOR = 0.3;
@@ -688,22 +797,20 @@
       heaterBoiler:    { work: 8500,  mat: 30000, reserve: false },
       waterFilter:     { work: 5000,  mat: 12000, reserve: false },
       leakProt:        { work: 6000,  mat: 22000, reserve: false },
-      // Гидроизоляция санузла (пол + стены до потолка): работа 375 ₽/м2 + обмазочная гидроизоляция и лента
       waterproofing:   { work: 375,   mat: 350,   reserve: true  },
-      // Приборы сантехники и вентиляция
-      bathInstall:     { work: 10000, mat: 23000, reserve: false }, // установка ванны 5000 + экран 5000 = 10000 ₽; сама ванна 23000 ₽
-      showerStand:     { work: 3500,  mat: 10000, reserve: false }, // установка душевой стойки 3500 ₽ + стойка 10000 ₽
-      showerReady:     { work: 5000,  mat: 10000, reserve: false }, // установка готового поддона 5000 ₽ + поддон
-      showerTile:      { work: 42500, mat: 19500, reserve: true  }, // монтаж+облицовка+эпокс.затирка+трап 42500 ₽; трап+газоблок+эпокс.затирка+смесь
-      toiletFloor:     { work: 3500,  mat: 16000, reserve: false }, // установка унитаза 3500 ₽ + унитаз напольный 16000 ₽
-      toiletInst:      { work: 3500,  mat: 40000, reserve: false }, // установка кнопки и унитаза 3500 ₽ + полный комплект инсталляции 40000 ₽
-      sinkSetWork:     { work: 6000,  mat: 0,     reserve: false }, // установка тумбы + раковины и смесителя 6000 ₽
-      sinkCabinetMat:  { work: 0,     mat: 23000, reserve: false }, // тумба с раковиной 23000 ₽
-      sinkFaucetMat:   { work: 0,     mat: 5000,  reserve: false }, // смеситель для раковины 5000 ₽
+      bathInstall:     { work: 10000, mat: 23000, reserve: false },
+      showerStand:     { work: 3500,  mat: 10000, reserve: false },
+      showerReady:     { work: 5000,  mat: 10000, reserve: false },
+      showerTile:      { work: 42500, mat: 19500, reserve: true  },
+      toiletFloor:     { work: 3500,  mat: 16000, reserve: false },
+      toiletInst:      { work: 3500,  mat: 40000, reserve: false },
+      sinkSetWork:     { work: 6000,  mat: 0,     reserve: false },
+      sinkCabinetMat:  { work: 0,     mat: 23000, reserve: false },
+      sinkFaucetMat:   { work: 0,     mat: 5000,  reserve: false },
       hygienicInstall: { work: 4500,  mat: 2000,  reserve: false },
       applianceHookup: { work: 2500,  mat: 1000,  reserve: false },
-      exhaustFan:      { work: 1500,  mat: 2500,  reserve: false }, // вентилятор 2500 ₽
-      towelRail:       { work: 2000,  mat: 8000,  reserve: false }, // полотенчик 8000 ₽
+      exhaustFan:      { work: 1500,  mat: 2500,  reserve: false },
+      towelRail:       { work: 2000,  mat: 8000,  reserve: false },
       splitSystem:     { work: 18500, mat: 22500, reserve: false },
       warmFloor:       { work: 1600,  mat: 3200,  reserve: false },
       door:            { work: 7500,  mat: 35000, reserve: false },
@@ -1197,7 +1304,6 @@
       const livingRooms = activeRooms.filter(r => r.type === 'living');
 
       function processRoomPlumbingAndHoles(r, hasPorcelainWall) {
-        // Гидроизоляция санузла: пол + стены высотой до потолка (375 ₽/м2 работа + материал)
         if (r.type === 'bathroom' || r.type === 'toilet') {
           const wetFloor = getRoomFloorArea(r);
           const wetWall = getRoomWallArea(r, ceilingHeight);
@@ -1460,14 +1566,14 @@
           const details = ['Гидроизоляция пола и стен до потолка'];
           if (r.type === 'bathroom' && p.bathType === 'bath') details.push('Ванна с экраном');
           if (r.type === 'bathroom' && p.bathType === 'showerReady') details.push('Душевой поддон готовый');
-          if (r.type === 'bathroom' && p.bathType === 'showerTile') details.push('Душевой поддон из плитки (трап, газоблок, эпокс. затирка)');
+          if (r.type === 'bathroom' && p.bathType === 'showerTile') details.push('Душевой поддон из плитки');
           if (r.type === 'bathroom' && p.showerStand) details.push('Душевая стойка');
-          if (p.toiletType === 'toiletInst') details.push('Инсталляция (полный комплект)');
+          if (p.toiletType === 'toiletInst') details.push('Инсталляция (комплект)');
           if (p.toiletType === 'toiletFloor') details.push('Унитаз напольный');
           if (p.sinkBath) details.push('Тумба с раковиной');
-          if (p.sinkBath && p.sinkFaucet !== false) details.push('Смеситель для раковины');
+          if (p.sinkBath && p.sinkFaucet !== false) details.push('Смеситель');
           if (p.hygienic) details.push('Гигиенический душ');
-          if (p.fan) details.push('Вытяжной вентилятор');
+          if (p.fan) details.push('Вентилятор');
           if (r.type === 'bathroom' && p.towelRail) details.push('Полотенцесушитель');
           info += ` [${details.join(', ')}]`;
         }
@@ -1484,19 +1590,30 @@
       openModal('orderModal');
     }
 
+    function buildClientMessage() {
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const summary = document.getElementById('orderSummaryText').textContent;
+      return `${name ? 'Имя: ' + name + '\n' : ''}${phone ? 'Телефон: ' + phone + '\n\n' : ''}${summary}`;
+    }
+
     function copySummary() {
-      const text = document.getElementById('orderSummaryText').textContent;
+      const text = buildClientMessage();
       navigator.clipboard.writeText(text).then(() => {
-        alert('Состав ремонта скопирован!');
+        alert('Состав заявки скопирован!');
       });
     }
 
     function sendWhatsApp() {
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const summary = document.getElementById('orderSummaryText').textContent;
-      const msg = `${name ? 'Имя: ' + name + '\n' : ''}${phone ? 'Телефон: ' + phone + '\n\n' : ''}${summary}`;
-      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      const msg = buildClientMessage();
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function sendMax() {
+      const msg = buildClientMessage();
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      window.open(MAX_URL, '_blank', 'noopener,noreferrer');
     }
 
     function openModal(id) {
