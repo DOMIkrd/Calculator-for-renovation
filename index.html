@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Калькулятор ремонта — Доми</title>
+  <style>
+    :root {
+      --brand: #F25C19;
+      --brand-hover: #d94d0f;
+      --brand-light: #FFF3EE;
+      --brand-border: #FFD4C2;
+      --bg: #FFFFFF;
+      --surface: #F9FAFB;
+      --text: #1A1D20;
+      --text-muted: #6C757D;
+      --border: #E5E7EB;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Шапка на всю ширину */
+    header {
+      width: 100%;
+      background: var(--bg);
+      border-bottom: 2px solid var(--brand);
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      font-weight: 900;
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: var(--brand);
+      line-height: 1;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .btn-price {
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-price:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    /* Основной контейнер на весь экран */
+    main {
+      width: 100%;
+      padding: 20px 24px 140px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      main {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+      .full-span {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title span.dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+      display: inline-block;
+    }
+
+    /* Переключатель режима расчёта */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(242, 92, 25, 0.3);
+    }
+
+    /* Сетка полей */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 14px 16px; }
+      .header-title { font-size: 15px; }
+      main { padding: 14px 14px 150px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="number"], input[type="text"], select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--brand);
+    }
+
+    /* Чекбоксы и чипы */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: 0.15s;
+      background: #fff;
+      font-size: 14px;
+    }
+
+    .check-item:hover {
+      border-color: var(--brand-border);
+      background: var(--brand-light);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Блок тёплого пола */
+    .warm-floor-box {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 10px;
+      border: 1px dashed var(--brand-border);
+    }
+
+    .warm-floor-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .warm-note {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* Кнопки управления комнатами */
+    .btn-add-room {
+      width: 100%;
+      padding: 14px;
+      background: var(--brand-light);
+      color: var(--brand);
+      border: 2px dashed var(--brand);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-add-room:hover {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn-remove {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Плавающая нижняя панель итогов */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border-top: 2px solid var(--brand);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.08);
+      padding: 14px 24px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .totals-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .total-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .total-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .total-val {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .total-val.grand {
+      font-size: 22px;
+      color: var(--brand);
+    }
+
+    .btn-order {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(242, 92, 25, 0.35);
+    }
+
+    .btn-order:hover {
+      background: var(--brand-hover);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 640px) {
+      .bottom-bar {
+        padding: 12px 14px;
+        gap: 10px;
+      }
+      .totals-group {
+        gap: 14px;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .total-val { font-size: 14px; }
+      .total-val.grand { font-size: 18px; }
+      .btn-order {
+        width: 100%;
+        padding: 12px;
+        text-align: center;
+      }
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-close {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 13px;
+      white-space: pre-wrap;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .price-table th, .price-table td {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .price-table input {
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-block">
+      <div class="logo-badge">DOMI</div>
+      <div class="header-title">Ремонт квартир и домов от команды Доми</div>
+    </div>
+    <button class="btn-price" onclick="openModal('priceModal')">⚙ Настроить прайс</button>
+  </header>
+
+  <main>
+    <!-- БЛОК 1: Общие параметры объекта -->
+    <section class="card full-span">
+      <div class="card-header">
+        <div class="card-title"><span class="dot"></span>Общие параметры объекта</div>
+      </div>
+
+      <div class="mode-switch">
+        <button id="modeQuickBtn" class="mode-btn active" onclick="setMode('quick')">Быстрый расчёт по общей площади</button>
+        <button id="modeDetailedBtn" class="mode-btn" onclick="setMode('detailed')">Точный расчёт по комнатам</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="field">
+          <label for="totalArea">Общая площадь квартиры (м²)</label>
+          <input type="number" id="totalArea" value="54" min="1" step="0.5" oninput="recalc()" />
+        </div>
+        <div class="field">
+          <label for="ceilingHeight">Высота потолков (м)</label>
+          <input type="number" id="ceilingHeight" value="2.7" min="2" max="5" step="0.1" oninput="recalc()" />
+        </div>
+        <div class="field">
+          <label for="bathroomType">Тип санузла</label>
+          <select id="bathroomType" onchange="toggleBathroomMode(); recalc();">
+            <option value="combined">Совмещённый санузел</option>
+            <option value="separate">Раздельный (Ванная + Туалет)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="toggle-grid" style="margin-top: 16px;">
+        <label class="check-item">
+          <input type="checkbox" id="hasPlaster" onchange="recalc()" />
+          <span>Есть штукатурка от застройщика</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="hasScreed" onchange="recalc()" />
+          <span>Есть стяжка от застройщика</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="replaceDoor" checked onchange="recalc()" />
+          <span>Замена входной двери</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="leakProtection" onchange="recalc()" />
+          <span>Система защиты от протечек</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="waterFilter" onchange="recalc()" />
+          <span>Магистральная фильтрация воды</span>
+        </label>
+      </div>
+
+      <!-- Быстрый режим: общие параметры отделки -->
+      <div id="quickOptionsBox" style="margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--border);">
+        <div class="grid-3">
+          <div class="field">
+            <label>Отделка стен (везде)</label>
+            <select id="quickWall" onchange="recalc()">
+              <option value="wallpaper">Обои под ключ</option>
+              <option value="paint">Покраска стен (со стеклохолстом)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Напольное покрытие</label>
+            <select id="quickFloor" onchange="recalc()">
+              <option value="laminate">Ламинат</option>
+              <option value="spc">Кварцвинил (SPC)</option>
+              <option value="engboard">Инженерная доска</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Потолок</label>
+            <select id="quickCeiling" onchange="recalc()">
+              <option value="stretch">Натяжной потолок</option>
+              <option value="gkl">Гипсокартон (ГКЛ) под покраску</option>
+              <option value="loft">Лофт (бетон / открытая проводка)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- БЛОК 2: Конструктор комнат (показывается всегда для санузла/кухни/балкона или полностью в детальном режиме) -->
+    <div id="roomsContainer" class="full-span" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;">
+      <!-- Карточки комнат генерируются через JS -->
+    </div>
+
+    <div id="addRoomWrapper" class="full-span">
+      <button class="btn-add-room" onclick="addLivingRoom()">+ Добавить жилую комнату</button>
+    </div>
+  </main>
+
+  <!-- Нижняя фиксированная панель -->
+  <div class="bottom-bar">
+    <div class="totals-group">
+      <div class="total-item">
+        <span class="total-label">Площадь расчёта</span>
+        <span class="total-val" id="resArea">54 м²</span>
+      </div>
+      <div class="total-item">
+        <span class="total-label">Работы</span>
+        <span class="total-val" id="resWork">0 ₽</span>
+      </div>
+      <div class="total-item">
+        <span class="total-label">Материалы</span>
+        <span class="total-val" id="resMat">0 ₽</span>
+      </div>
+      <div class="total-item">
+        <span class="total-label">Итого ориентировочно</span>
+        <span class="total-val grand" id="resTotal">0 ₽</span>
+      </div>
+    </div>
+    <button class="btn-order" onclick="openOrderModal()">Заказать ремонт</button>
+  </div>
+
+  <!-- Модальное окно оформления заявки -->
+  <div id="orderModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 18px;">Заявка на ремонт — Доми</h3>
+        <button class="modal-close" onclick="closeModal('orderModal')">×</button>
+      </div>
+      <div class="summary-box" id="orderSummaryText"></div>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="field">
+          <label>Ваше имя</label>
+          <input type="text" id="clientName" placeholder="Например, Алексей" />
+        </div>
+        <div class="field">
+          <label>Телефон / WhatsApp / Telegram</label>
+          <input type="text" id="clientPhone" placeholder="+7 (999) 000-00-00" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <button class="btn-price" style="padding: 12px; font-size: 14px;" onclick="copySummary()">📋 Скопировать смету</button>
+        <button class="btn-order" style="padding: 12px; font-size: 14px;" onclick="sendWhatsApp()">Отправить в WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно настройки прайс-листа -->
+  <div id="priceModal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 style="font-size: 18px;">Настройка расценок (₽)</h3>
+        <button class="modal-close" onclick="closeModal('priceModal')">×</button>
+      </div>
+      <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+        Укажите ваши базовые цены за работу и материалы. Данные сохраняются автоматически на этом устройстве.
+      </p>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Позиция / Ед. изм.</th>
+            <th>Работа (₽)</th>
+            <th>Материал (₽)</th>
+          </tr>
+        </thead>
+        <tbody id="priceTableBody"></tbody>
+      </table>
+      <div style="display: flex; justify-content: space-between; margin-top: 16px; gap: 10px;">
+        <button class="btn-remove" style="padding: 10px 14px;" onclick="resetPrices()">Сбросить по умолчанию</button>
+        <button class="btn-order" style="padding: 10px 20px; font-size: 14px;" onclick="closeModal('priceModal')">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Базовый прайс-лист (Работа / Материал) — легко редактируется в интерфейсе
+    const DEFAULT_PRICES = {
+      screed:       { name: 'Стяжка пола (м²)', work: 900, mat: 1100 },
+      levelFloor:   { name: 'Наливной пол при готовой стяжке (м²)', work: 450, mat: 550 },
+      plaster:      { name: 'Штукатурка стен (м² стены)', work: 850, mat: 650 },
+      puttyBase:    { name: 'Базовая шпаклёвка по готовой штукатурке (м²)', work: 400, mat: 300 },
+      wallpaper:    { name: 'Поклейка обоев + подготовка (м² стены)', work: 750, mat: 950 },
+      paint:        { name: 'Покраска стен + стеклохолст (м² стены)', work: 1450, mat: 1200 },
+      tileWall:     { name: 'Укладка плитки на стены в с/у (м² стены)', work: 2400, mat: 2200 },
+      laminate:     { name: 'Укладка ламината + подложка (м²)', work: 650, mat: 1600 },
+      spc:          { name: 'Укладка кварцвинила SPC (м²)', work: 750, mat: 2400 },
+      engboard:     { name: 'Укладка инженерной доски на клей (м²)', work: 1500, mat: 4800 },
+      tileFloor:    { name: 'Укладка керамогранита на пол (м²)', work: 2200, mat: 2100 },
+      stretch:      { name: 'Натяжной потолок под ключ (м²)', work: 600, mat: 900 },
+      gkl:          { name: 'Потолок ГКЛ под покраску (м²)', work: 2100, mat: 1800 },
+      loft:         { name: 'Потолок Лофт / обеспыливание (м²)', work: 700, mat: 400 },
+      electricPt:   { name: 'Электроточка (розетка/выключатель, шт)', work: 1100, mat: 950 },
+      warmFloor:    { name: 'Тёплый пол + терморегулятор (м² пятна)', work: 1600, mat: 3200 },
+      balconyInsul: { name: 'Утепление балкона комплексное (м²)', work: 3500, mat: 4200 },
+      door:         { name: 'Замена входной двери + откосы (шт)', work: 7500, mat: 35000 },
+      leakProt:     { name: 'Система защиты от протечек (компл)', work: 6000, mat: 22000 },
+      waterFilter:  { name: 'Магистральная фильтрация воды (компл)', work: 5000, mat: 16000 },
+      // Сантехника
+      bath:         { name: 'Ванна с установкой и экраном (шт)', work: 9000, mat: 28000 },
+      showerReady:  { name: 'Готовый душевой поддон + ограждение (шт)', work: 10000, mat: 32000 },
+      showerTile:   { name: 'Душевой поддон из плитки + трап + стекло', work: 24000, mat: 36000 },
+      toiletFloor:  { name: 'Унитаз напольный с установкой (шт)', work: 4500, mat: 14000 },
+      toiletInst:   { name: 'Инсталляция + зашивка + чаша (компл)', work: 12000, mat: 34000 },
+      sinkBath:     { name: 'Раковина с тумбой в ванной (шт)', work: 4500, mat: 18000 },
+      hygienic:     { name: 'Гигиенический душ скрытого монтажа (шт)', work: 5500, mat: 11000 },
+      washer:       { name: 'Выводы и подключение стиральной машины', work: 3500, mat: 2500 },
+      sinkKitchen:  { name: 'Мойка на кухне + смеситель (монтаж)', work: 4000, mat: 15000 },
+      dishwasher:   { name: 'Выводы и подключение посудомойки', work: 3500, mat: 2500 }
+    };
+
+    let prices = JSON.parse(localStorage.getItem('domi_prices_v1')) || JSON.parse(JSON.stringify(DEFAULT_PRICES));
+    let calcMode = 'quick'; // 'quick' | 'detailed'
+
+    // Структура комнат
+    let rooms = [
+      {
+        id: 'kitchen',
+        type: 'kitchen',
+        title: 'Кухня',
+        area: 12,
+        wall: 'paint',
+        floor: 'spc',
+        ceiling: 'stretch',
+        sockets: 10,
+        warmFloor: false,
+        warmArea: 4,
+        plumbing: {
+          sinkKitchen: true,
+          dishwasher: true,
+          washer: false
+        }
+      },
+      {
+        id: 'corridor',
+        type: 'corridor',
+        title: 'Коридор / Прихожая',
+        area: 7,
+        wall: 'paint',
+        floor: 'spc',
+        ceiling: 'stretch',
+        sockets: 5,
+        warmFloor: false,
+        warmArea: 2
+      },
+      {
+        id: 'bathroom_main',
+        type: 'bathroom',
+        title: 'Санузел (совмещённый)',
+        area: 5,
+        wall: 'tileWall',
+        floor: 'tileFloor',
+        ceiling: 'stretch',
+        sockets: 4,
+        warmFloor: true,
+        warmArea: 2.5,
+        plumbing: {
+          bathType: 'bath', // 'none' | 'bath' | 'showerReady' | 'showerTile'
+          toiletType: 'toiletInst', // 'none' | 'toiletFloor' | 'toiletInst'
+          sinkBath: true,
+          hygienic: true,
+          washer: true
+        }
+      },
+      {
+        id: 'toilet_sep',
+        type: 'toilet',
+        title: 'Туалет (отдельный)',
+        hidden: true,
+        area: 2,
+        wall: 'tileWall',
+        floor: 'tileFloor',
+        ceiling: 'stretch',
+        sockets: 1,
+        warmFloor: false,
+        warmArea: 1,
+        plumbing: {
+          toiletType: 'toiletInst',
+          sinkBath: false,
+          hygienic: true
+        }
+      },
+      {
+        id: 'balcony',
+        type: 'balcony',
+        title: 'Балкон / Лоджия',
+        area: 4,
+        wall: 'paint',
+        floor: 'tileFloor',
+        ceiling: 'stretch',
+        sockets: 2,
+        insulation: false,
+        warmFloor: false,
+        warmArea: 2.5
+      },
+      {
+        id: 'living_1',
+        type: 'living',
+        title: 'Комната 1',
+        area: 18,
+        wall: 'wallpaper',
+        floor: 'laminate',
+        ceiling: 'stretch',
+        sockets: 8,
+        warmFloor: false,
+        warmArea: 4
+      }
+    ];
+
+    function setMode(mode) {
+      calcMode = mode;
+      document.getElementById('modeQuickBtn').classList.toggle('active', mode === 'quick');
+      document.getElementById('modeDetailedBtn').classList.toggle('active', mode === 'detailed');
+      document.getElementById('quickOptionsBox').classList.toggle('hidden', mode === 'detailed');
+      renderRooms();
+      recalc();
+    }
+
+    function toggleBathroomMode() {
+      const bType = document.getElementById('bathroomType').value;
+      const mainBath = rooms.find(r => r.id === 'bathroom_main');
+      const sepToilet = rooms.find(r => r.id === 'toilet_sep');
+      if (bType === 'combined') {
+        mainBath.title = 'Санузел (совмещённый)';
+        sepToilet.hidden = true;
+      } else {
+        mainBath.title = 'Ванная комната';
+        sepToilet.hidden = false;
+      }
+      renderRooms();
+    }
+
+    function addLivingRoom() {
+      const count = rooms.filter(r => r.type === 'living').length + 1;
+      rooms.push({
+        id: 'living_' + Date.now(),
+        type: 'living',
+        title: `Комната ${count}`,
+        area: 15,
+        wall: 'wallpaper',
+        floor: 'laminate',
+        ceiling: 'stretch',
+        sockets: 7,
+        warmFloor: false,
+        warmArea: 3
+      });
+      renderRooms();
+      recalc();
+    }
+
+    function removeRoom(id) {
+      rooms = rooms.filter(r => r.id !== id);
+      renderRooms();
+      recalc();
+    }
+
+    function updateRoomField(id, field, value) {
+      const r = rooms.find(item => item.id === id);
+      if (!r) return;
+      r[field] = value;
+      if (field === 'warmFloor') renderRooms();
+      recalc();
+    }
+
+    function updatePlumbing(id, key, value) {
+      const r = rooms.find(item => item.id === id);
+      if (!r || !r.plumbing) return;
+      r.plumbing[key] = value;
+      recalc();
+    }
+
+    function renderRooms() {
+      const container = document.getElementById('roomsContainer');
+      const addBtnWrap = document.getElementById('addRoomWrapper');
+      container.innerHTML = '';
+
+      // В быстром режиме показываем только специальные зоны (Кухня, Санузел/Туалет, Балкон) для выбора сантехники и утепления
+      const visibleRooms = rooms.filter(r => {
+        if (r.hidden) return false;
+        if (calcMode === 'quick') {
+          return ['kitchen', 'bathroom', 'toilet', 'balcony'].includes(r.type);
+        }
+        return true;
+      });
+
+      addBtnWrap.classList.toggle('hidden', calcMode === 'quick');
+
+      visibleRooms.forEach(r => {
+        const card = document.createElement('section');
+        card.className = 'card';
+
+        const isWet = r.type === 'bathroom' || r.type === 'toilet';
+        const showAreaAndFinish = calcMode === 'detailed' || r.type === 'balcony';
+
+        let html = `
+          <div class="card-header">
+            <div class="card-title"><span class="dot"></span>${r.title}</div>
+            ${r.type === 'living' ? `<button class="btn-remove" onclick="removeRoom('${r.id}')">Удалить</button>` : ''}
+          </div>
+        `;
+
+        if (showAreaAndFinish) {
+          html += `
+            <div class="grid-2" style="margin-bottom: 12px;">
+              <div class="field">
+                <label>Площадь зоны (м²)</label>
+                <input type="number" value="${r.area}" min="0" step="0.5" oninput="updateRoomField('${r.id}', 'area', parseFloat(this.value) || 0)" />
+              </div>
+              <div class="field">
+                <label>Электроточки (розетки/выкл, шт)</label>
+                <input type="number" value="${r.sockets}" min="0" step="1" oninput="updateRoomField('${r.id}', 'sockets', parseInt(this.value) || 0)" />
+              </div>
+            </div>
+          `;
+        }
+
+        if (calcMode === 'detailed') {
+          html += `
+            <div class="grid-3" style="margin-bottom: 12px;">
+              <div class="field">
+                <label>Стены</label>
+                <select onchange="updateRoomField('${r.id}', 'wall', this.value)">
+                  ${isWet ? `<option value="tileWall" ${r.wall === 'tileWall' ? 'selected' : ''}>Плитка / Керамогранит</option>` : ''}
+                  <option value="wallpaper" ${r.wall === 'wallpaper' ? 'selected' : ''}>Обои</option>
+                  <option value="paint" ${r.wall === 'paint' ? 'selected' : ''}>Покраска стен</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Пол</label>
+                <select onchange="updateRoomField('${r.id}', 'floor', this.value)">
+                  ${isWet || r.type === 'balcony' || r.type === 'kitchen' ? `<option value="tileFloor" ${r.floor === 'tileFloor' ? 'selected' : ''}>Плитка / Керамогранит</option>` : ''}
+                  <option value="laminate" ${r.floor === 'laminate' ? 'selected' : ''}>Ламинат</option>
+                  <option value="spc" ${r.floor === 'spc' ? 'selected' : ''}>Кварцвинил (SPC)</option>
+                  <option value="engboard" ${r.floor === 'engboard' ? 'selected' : ''}>Инженерная доска</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Потолок</label>
+                <select onchange="updateRoomField('${r.id}', 'ceiling', this.value)">
+                  <option value="stretch" ${r.ceiling === 'stretch' ? 'selected' : ''}>Натяжной потолок</option>
+                  <option value="gkl" ${r.ceiling === 'gkl' ? 'selected' : ''}>ГКЛ под покраску</option>
+                  <option value="loft" ${r.ceiling === 'loft' ? 'selected' : ''}>Лофт</option>
+                </select>
+              </div>
+            </div>
+          `;
+        }
+
+        // Опция утепления для балкона
+        if (r.type === 'balcony') {
+          html += `
+            <label class="check-item" style="margin-bottom: 10px;">
+              <input type="checkbox" ${r.insulation ? 'checked' : ''} onchange="updateRoomField('${r.id}', 'insulation', this.checked)" />
+              <span>Утепление балкона (пеноплекс, пароизоляция, обшивка)</span>
+            </label>
+          `;
+        }
+
+        // Сантехника для кухни
+        if (r.type === 'kitchen') {
+          html += `
+            <label style="display:block; margin-top: 8px;">Сантехника и подключение на кухне:</label>
+            <div class="toggle-grid">
+              <label class="check-item">
+                <input type="checkbox" ${r.plumbing.sinkKitchen ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'sinkKitchen', this.checked)" />
+                <span>Раковина на кухне</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" ${r.plumbing.dishwasher ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'dishwasher', this.checked)" />
+                <span>Посудомоечная машина</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" ${r.plumbing.washer ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'washer', this.checked)" />
+                <span>Стиральная машина (на кухне)</span>
+              </label>
+            </div>
+          `;
+        }
+
+        // Сантехника для ванной и туалета
+        if (r.type === 'bathroom' || r.type === 'toilet') {
+          const bathTypeSelect = document.getElementById('bathroomType').value;
+          const showToiletInMain = (r.type === 'bathroom' && bathTypeSelect === 'combined') || r.type === 'toilet';
+
+          html += `<div class="grid-2" style="margin-top: 10px;">`;
+          if (r.type === 'bathroom') {
+            html += `
+              <div class="field">
+                <label>Зона душа / ванны</label>
+                <select onchange="updatePlumbing('${r.id}', 'bathType', this.value)">
+                  <option value="bath" ${r.plumbing.bathType === 'bath' ? 'selected' : ''}>Ванна</option>
+                  <option value="showerReady" ${r.plumbing.bathType === 'showerReady' ? 'selected' : ''}>Душевой поддон готовый</option>
+                  <option value="showerTile" ${r.plumbing.bathType === 'showerTile' ? 'selected' : ''}>Душевой поддон из плитки</option>
+                  <option value="none" ${r.plumbing.bathType === 'none' ? 'selected' : ''}>Не требуется</option>
+                </select>
+              </div>
+            `;
+          }
+          if (showToiletInMain) {
+            html += `
+              <div class="field">
+                <label>Унитаз</label>
+                <select onchange="updatePlumbing('${r.id}', 'toiletType', this.value)">
+                  <option value="toiletInst" ${r.plumbing.toiletType === 'toiletInst' ? 'selected' : ''}>Инсталляция</option>
+                  <option value="toiletFloor" ${r.plumbing.toiletType === 'toiletFloor' ? 'selected' : ''}>Унитаз напольный</option>
+                  <option value="none" ${r.plumbing.toiletType === 'none' ? 'selected' : ''}>Не требуется</option>
+                </select>
+              </div>
+            `;
+          }
+          html += `</div>`;
+
+          html += `
+            <div class="toggle-grid">
+              <label class="check-item">
+                <input type="checkbox" ${r.plumbing.sinkBath ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'sinkBath', this.checked)" />
+                <span>Раковина с тумбой</span>
+              </label>
+              <label class="check-item">
+                <input type="checkbox" ${r.plumbing.hygienic ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'hygienic', this.checked)" />
+                <span>Гигиенический душ</span>
+              </label>
+              ${r.type === 'bathroom' ? `
+                <label class="check-item">
+                  <input type="checkbox" ${r.plumbing.washer ? 'checked' : ''} onchange="updatePlumbing('${r.id}', 'washer', this.checked)" />
+                  <span>Стиральная машина</span>
+                </label>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        // Тёплый пол в каждой комнате
+        html += `
+          <div class="warm-floor-box">
+            <div class="warm-floor-row">
+              <label class="check-item" style="border:none; padding:0; background:transparent;">
+                <input type="checkbox" ${r.warmFloor ? 'checked' : ''} onchange="updateRoomField('${r.id}', 'warmFloor', this.checked)" />
+                <span>Тёплый пол в этой зоне</span>
+              </label>
+              ${r.warmFloor ? `
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="font-size:13px; font-weight:600;">Пятно обогрева (м²):</span>
+                  <input type="number" style="width:85px; padding:6px 8px;" value="${r.warmArea}" min="0.5" step="0.5" oninput="updateRoomField('${r.id}', 'warmArea', parseFloat(this.value) || 0)" />
+                </div>
+              ` : ''}
+            </div>
+            ${r.warmFloor ? `<div class="warm-note">*нельзя устанавливать под мебель</div>` : ''}
+          </div>
+        `;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+      });
+    }
+
+    function recalc() {
+      let workSum = 0;
+      let matSum = 0;
+
+      const hasPlaster = document.getElementById('hasPlaster').checked;
+      const hasScreed = document.getElementById('hasScreed').checked;
+      const replaceDoor = document.getElementById('replaceDoor').checked;
+      const leakProtection = document.getElementById('leakProtection').checked;
+      const waterFilter = document.getElementById('waterFilter').checked;
+      const ceilingHeight = parseFloat(document.getElementById('ceilingHeight').value) || 2.7;
+      const bathMode = document.getElementById('bathroomType').value;
+
+      function addCost(key, qty = 1) {
+        if (!prices[key] || qty <= 0) return;
+        workSum += prices[key].work * qty;
+        matSum += prices[key].mat * qty;
+      }
+
+      // Общеквартирные опции
+      if (replaceDoor) addCost('door', 1);
+      if (leakProtection) addCost('leakProt', 1);
+      if (waterFilter) addCost('waterFilter', 1);
+
+      let displayArea = 0;
+
+      if (calcMode === 'quick') {
+        const totalArea = parseFloat(document.getElementById('totalArea').value) || 0;
+        displayArea = totalArea;
+
+        // Коэффициент площади стен от площади пола (с учётом высоты потолков)
+        const wallArea = totalArea * (ceilingHeight * 0.95);
+        const qWall = document.getElementById('quickWall').value;
+        const qFloor = document.getElementById('quickFloor').value;
+        const qCeiling = document.getElementById('quickCeiling').value;
+
+        // Черновые
+        addCost(hasScreed ? 'levelFloor' : 'screed', totalArea);
+        addCost(hasPlaster ? 'puttyBase' : 'plaster', wallArea);
+
+        // Чистовые
+        addCost(qWall, wallArea);
+        addCost(qFloor, totalArea);
+        addCost(qCeiling, totalArea);
+
+        // Ориентировочно 0.65 электроточки на 1 м² в быстром режиме
+        addCost('electricPt', Math.round(totalArea * 0.65));
+
+        // Учитываем сантехнику, балкон и тёплые полы из карточек
+        rooms.forEach(r => {
+          if (r.hidden) return;
+          if (r.type === 'balcony' && r.insulation) addCost('balconyInsul', r.area);
+          if (r.warmFloor) addCost('warmFloor', r.warmArea);
+          calcRoomPlumbing(r, bathMode, addCost);
+        });
+      } else {
+        // Детальный расчёт по каждой комнате
+        rooms.forEach(r => {
+          if (r.hidden) return;
+          const area = r.area || 0;
+          displayArea += area;
+
+          // Периметр комнаты ~ 4 * sqrt(area), площадь стен = периметр * высота * 0.85 (вычет проёмов)
+          const wallArea = area > 0 ? (4 * Math.sqrt(area) * ceilingHeight * 0.85) : 0;
+
+          // Черновая подготовка пола и стен
+          addCost(hasScreed ? 'levelFloor' : 'screed', area);
+          if (r.wall !== 'tileWall') {
+            addCost(hasPlaster ? 'puttyBase' : 'plaster', wallArea);
+          }
+
+          // Чистовая отделка комнаты
+          addCost(r.wall, wallArea);
+          addCost(r.floor, area);
+          addCost(r.ceiling, area);
+
+          // Электроточки
+          addCost('electricPt', r.sockets || 0);
+
+          // Балкон и тёплые полы
+          if (r.type === 'balcony' && r.insulation) addCost('balconyInsul', area);
+          if (r.warmFloor) addCost('warmFloor', r.warmArea || 0);
+
+          // Сантехника
+          calcRoomPlumbing(r, bathMode, addCost);
+        });
+      }
+
+      const fmt = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('resArea').textContent = displayArea.toFixed(1).replace('.0', '') + ' м²';
+      document.getElementById('resWork').textContent = fmt(workSum);
+      document.getElementById('resMat').textContent = fmt(matSum);
+      document.getElementById('resTotal').textContent = fmt(workSum + matSum);
+    }
+
+    function calcRoomPlumbing(r, bathMode, addCost) {
+      if (!r.plumbing) return;
+      if (r.type === 'kitchen') {
+        if (r.plumbing.sinkKitchen) addCost('sinkKitchen', 1);
+        if (r.plumbing.dishwasher) addCost('dishwasher', 1);
+        if (r.plumbing.washer) addCost('washer', 1);
+      }
+      if (r.type === 'bathroom' || r.type === 'toilet') {
+        if (r.type === 'bathroom' && r.plumbing.bathType && r.plumbing.bathType !== 'none') {
+          addCost(r.plumbing.bathType, 1);
+        }
+        const showToilet = (r.type === 'bathroom' && bathMode === 'combined') || r.type === 'toilet';
+        if (showToilet && r.plumbing.toiletType && r.plumbing.toiletType !== 'none') {
+          addCost(r.plumbing.toiletType, 1);
+        }
+        if (r.plumbing.sinkBath) addCost('sinkBath', 1);
+        if (r.plumbing.hygienic) addCost('hygienic', 1);
+        if (r.type === 'bathroom' && r.plumbing.washer) addCost('washer', 1);
+      }
+    }
+
+    // Модальное окно заявки
+    function openOrderModal() {
+      const area = document.getElementById('resArea').textContent;
+      const work = document.getElementById('resWork').textContent;
+      const mat = document.getElementById('resMat').textContent;
+      const total = document.getElementById('resTotal').textContent;
+
+      let lines = [
+        `РАСЧЁТ РЕМОНТА — КОМАНДА ДОМИ`,
+        `Режим: ${calcMode === 'quick' ? 'По общей площади' : 'Детальный по комнатам'}`,
+        `Площадь: ${area}`,
+        `Санузел: ${document.getElementById('bathroomType').value === 'combined' ? 'Совмещённый' : 'Раздельный'}`,
+        `Штукатурка от застройщика: ${document.getElementById('hasPlaster').checked ? 'Да' : 'Нет'}`,
+        `Стяжка от застройщика: ${document.getElementById('hasScreed').checked ? 'Да' : 'Нет'}`,
+        `Замена входной двери: ${document.getElementById('replaceDoor').checked ? 'Да' : 'Нет'}`,
+        `-----------------------------------`
+      ];
+
+      rooms.filter(r => !r.hidden).forEach(r => {
+        let info = `• ${r.title}`;
+        if (calcMode === 'detailed' || r.type === 'balcony') info += ` (${r.area} м²)`;
+        if (r.warmFloor) info += ` | Тёплый пол: ${r.warmArea} м²`;
+        if (r.type === 'balcony' && r.insulation) info += ` | Утепление`;
+        lines.push(info);
+      });
+
+      lines.push(`-----------------------------------`);
+      lines.push(`Работы: ${work}`);
+      lines.push(`Материалы: ${mat}`);
+      lines.push(`ИТОГО: ${total}`);
+
+      document.getElementById('orderSummaryText').textContent = lines.join('\n');
+      openModal('orderModal');
+    }
+
+    function copySummary() {
+      const text = document.getElementById('orderSummaryText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Расчёт скопирован в буфер обмена!');
+      });
+    }
+
+    function sendWhatsApp() {
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const summary = document.getElementById('orderSummaryText').textContent;
+      const msg = `${name ? 'Имя: ' + name + '\n' : ''}${phone ? 'Телефон: ' + phone + '\n\n' : ''}${summary}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    // Настройка прайс-листа
+    function renderPriceTable() {
+      const tbody = document.getElementById('priceTableBody');
+      tbody.innerHTML = '';
+      Object.keys(prices).forEach(key => {
+        const item = prices[key];
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${item.name}</td>
+          <td><input type="number" value="${item.work}" oninput="updatePrice('${key}', 'work', this.value)" /></td>
+          <td><input type="number" value="${item.mat}" oninput="updatePrice('${key}', 'mat', this.value)" /></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function updatePrice(key, field, val) {
+      prices[key][field] = parseFloat(val) || 0;
+      localStorage.setItem('domi_prices_v1', JSON.stringify(prices));
+      recalc();
+    }
+
+    function resetPrices() {
+      prices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+      localStorage.removeItem('domi_prices_v1');
+      renderPriceTable();
+      recalc();
+    }
+
+    function openModal(id) {
+      if (id === 'priceModal') renderPriceTable();
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    // Инициализация
+    renderRooms();
+    recalc();
+  </script>
+</body>
+</html>
