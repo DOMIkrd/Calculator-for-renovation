@@ -484,7 +484,7 @@
       <div class="grid-3">
         <div class="field" id="totalAreaField">
           <label for="totalArea">Общая площадь квартиры (м²)</label>
-          <input type="number" id="totalArea" value="54" min="1" step="0.5" oninput="recalc()" />
+          <input type="number" id="totalArea" value="52" min="1" step="0.5" oninput="recalc()" />
         </div>
         <div class="field">
           <label for="ceilingHeight">Высота потолков (м)</label>
@@ -599,22 +599,21 @@
     <!-- БЛОК 2: Конструктор комнат -->
     <div id="roomsContainer" class="full-span" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px;"></div>
 
-    <!-- Кнопка добавления жилой комнаты доступна и в общем, и в точном расчёте -->
     <div id="addRoomWrapper" class="full-span">
       <button class="btn-add-room" onclick="addLivingRoom()">+ Добавить жилую комнату</button>
     </div>
   </main>
 
-  <!-- Нижняя фиксированная панель (только площадь и общий итог) -->
+  <!-- Нижняя фиксированная панель -->
   <div class="bottom-bar">
     <div class="totals-group">
       <div class="total-item">
         <span class="total-label">Площадь пола</span>
-        <span class="total-val" id="resArea">54 м²</span>
+        <span class="total-val" id="resArea">52 м²</span>
       </div>
       <div class="total-item">
-        <span class="total-label">Площадь стен</span>
-        <span class="total-val" id="resWallArea">0 м²</span>
+        <span class="total-label">Площадь стен (с откосами)</span>
+        <span class="total-val" id="resWallArea">145 м²</span>
       </div>
       <div class="total-item">
         <span class="total-label">Ориентировочная стоимость под ключ</span>
@@ -651,42 +650,43 @@
 
   <script>
     const MAT_RESERVE = 1.10;
-    const WALL_OPENINGS_FACTOR = 0.85;
+    // Коэффициент площади стен с откосами: на 52 м² пола при высоте 2.7 м -> 145 м² стен (145 / (52 * 2.7) = 1.03276)
+    const QUICK_WALL_FACTOR = 145 / (52 * 2.7);
 
     const PRICES = {
-      screed:          { work: 850,   mat: 650,   reserve: false }, // 1500/м2
-      plaster:         { work: 750,   mat: 450,   reserve: false }, // 1200/м2 по стенам
-      wallpaper:       { work: 1500,  mat: 900,   reserve: false }, // 2400/м2 по стенам
-      paint:           { work: 2050,  mat: 1050,  reserve: false }, // 3100/м2 по стенам
-      porcelain:       { work: 3120,  mat: 2160,  reserve: true  }, // 3120 раб + (1800+360)*1.1 мат
-      laminate:        { work: 1100,  mat: 2200,  reserve: true  }, // 1100 раб + 2200*1.1 мат
-      spc:             { work: 1250,  mat: 2735,  reserve: true  }, // 1250 раб + 2735*1.1 мат
-      engboard:        { work: 1800,  mat: 5000,  reserve: true  }, // 1800 раб + 5000*1.1 мат
-      stretch:         { work: 1300,  mat: 1200,  reserve: false }, // 2500/м2
-      gkl:             { work: 3350,  mat: 1000,  reserve: true  }, // 3350 раб + 1000*1.1 мат
-      loft:            { work: 550,   mat: 300,   reserve: false }, // 850/м2
+      screed:          { work: 850,   mat: 650,   reserve: false },
+      plaster:         { work: 750,   mat: 450,   reserve: false },
+      wallpaper:       { work: 1500,  mat: 900,   reserve: false },
+      paint:           { work: 2050,  mat: 1050,  reserve: false },
+      porcelain:       { work: 3120,  mat: 2160,  reserve: true  },
+      laminate:        { work: 1100,  mat: 2200,  reserve: true  },
+      spc:             { work: 1250,  mat: 2735,  reserve: true  },
+      engboard:        { work: 1800,  mat: 5000,  reserve: true  },
+      stretch:         { work: 1300,  mat: 1200,  reserve: false },
+      gkl:             { work: 3350,  mat: 1000,  reserve: true  },
+      loft:            { work: 550,   mat: 300,   reserve: false },
       // Плинтусы
-      plinthPvc:       { work: 350,   mat: 200,   reserve: true  }, // 350 раб + 200*1.1 мат за м.п.
-      plinthPaint:     { work: 1100,  mat: 350,   reserve: true  }, // 1100 раб + 350*1.1 мат за м.п.
+      plinthPvc:       { work: 350,   mat: 200,   reserve: true  },
+      plinthPaint:     { work: 1100,  mat: 350,   reserve: true  },
       // Межкомнатные двери
-      doorStandard:    { work: 8500,  mat: 16000, reserve: false }, // 8500 монтаж + 16000 дверь
-      doorHidden:      { work: 12500, mat: 26000, reserve: false }, // скрытый монтаж + короб
+      doorStandard:    { work: 8500,  mat: 16000, reserve: false },
+      doorHidden:      { work: 12500, mat: 26000, reserve: false },
       // Утепление балкона
-      balconyInsul:    { work: 700,   mat: 535,   reserve: true  }, // грунтовка 100 + утепление 600 + мат 535*1.1
-      balconyScreed:   { work: 950,   mat: 650,   reserve: false }, // стяжка 1600
-      balconyPlaster:  { work: 600,   mat: 350,   reserve: false }, // штукатурка с сеткой 950
+      balconyInsul:    { work: 700,   mat: 535,   reserve: true  },
+      balconyScreed:   { work: 950,   mat: 650,   reserve: false },
+      balconyPlaster:  { work: 600,   mat: 350,   reserve: false },
       // Электрика
-      elecPointWork:   { work: 1450,  mat: 220,   reserve: false }, // 650 вывод + 800 подрозетник с отв
+      elecPointWork:   { work: 1450,  mat: 220,   reserve: false },
       junctionBox:     { work: 350,   mat: 280,   reserve: false },
       cable25:         { work: 0,     mat: 135,   reserve: true  },
       cable15:         { work: 0,     mat: 88,    reserve: true  },
       panelInstall:    { work: 3500,  mat: 3200,  reserve: false },
-      panelModule:     { work: 700,   mat: 750,   reserve: false }, // сборка 700/мод + автоматика Systeme Electric
+      panelModule:     { work: 700,   mat: 750,   reserve: false },
       // Сантехника и отверстия в керамограните
       plumbPoint:      { work: 2600,  mat: 3000,  reserve: false },
       plumbChase:      { work: 6000,  mat: 0,     reserve: false },
       waterNode:       { work: 6000,  mat: 5000,  reserve: false },
-      porcelainHole:   { work: 1000,  mat: 0,     reserve: false }, // отверстие в керамограните 1000 руб
+      porcelainHole:   { work: 1000,  mat: 0,     reserve: false },
       heaterFlow:      { work: 5000,  mat: 7000,  reserve: false },
       heaterBoiler:    { work: 8500,  mat: 30000, reserve: false },
       waterFilter:     { work: 5000,  mat: 12000, reserve: false },
@@ -696,14 +696,13 @@
       showerReady:     { work: 7500,  mat: 2500,  reserve: false },
       showerTile:      { work: 18000, mat: 14000, reserve: true  },
       toiletFloor:     { work: 3500,  mat: 1000,  reserve: false },
-      // Инсталляция: работа + короб + арматура инсталляции + кнопка + чаша
       toiletInst:      { work: 14500, mat: 32000, reserve: false },
       sinkInstall:     { work: 3500,  mat: 1500,  reserve: false },
       hygienicInstall: { work: 4500,  mat: 2000,  reserve: false },
       applianceHookup: { work: 2500,  mat: 1000,  reserve: false },
-      exhaustFan:      { work: 1500,  mat: 3500,  reserve: false }, // вентилятор 1500 раб + прибор
-      towelRail:       { work: 2000,  mat: 9500,  reserve: false }, // полотенцесушитель 2000 раб + прибор
-      // Сплит, тёплый пол, входная дверь, укрытие, мусор, доставка
+      exhaustFan:      { work: 1500,  mat: 3500,  reserve: false },
+      towelRail:       { work: 2000,  mat: 9500,  reserve: false },
+      // Сплит, тёплый пол, входная дверь, укрытие, мусор
       splitSystem:     { work: 18500, mat: 22500, reserve: false },
       warmFloor:       { work: 1600,  mat: 3200,  reserve: false },
       door:            { work: 7500,  mat: 35000, reserve: false },
@@ -828,8 +827,11 @@
       return 2 * ((r.length || 0) + (r.width || 0));
     }
 
+    // Площадь стен комнаты с откосами: 2 * (длина + ширина) * высота + откосы окна (~1.8 м2 в комнатах с окном)
     function getRoomWallArea(r, height) {
-      return getRoomPerimeter(r) * height * WALL_OPENINGS_FACTOR;
+      const baseWalls = getRoomPerimeter(r) * height;
+      const hasWindowSlope = ['living', 'kitchen', 'balcony'].includes(r.type) ? 1.8 : 0;
+      return baseWalls + hasWindowSlope;
     }
 
     function setMode(mode) {
@@ -997,7 +999,6 @@
           `;
         }
 
-        // Сплит-система для кухни и жилых комнат
         if (r.type === 'kitchen' || r.type === 'living') {
           html += `
             <label class="check-item" style="margin-bottom: 10px;">
@@ -1007,7 +1008,6 @@
           `;
         }
 
-        // Утепление балкона
         if (r.type === 'balcony') {
           html += `
             <label class="check-item" style="margin-bottom: 10px;">
@@ -1017,7 +1017,6 @@
           `;
         }
 
-        // Сантехника для кухни
         if (r.type === 'kitchen') {
           html += `
             <label style="display:block; margin-top: 6px;">Сантехника и подключение на кухне:</label>
@@ -1038,7 +1037,6 @@
           `;
         }
 
-        // Сантехника для ванной и туалета
         if (r.type === 'bathroom' || r.type === 'toilet') {
           const bathTypeSelect = document.getElementById('bathroomType').value;
           const showToiletInMain = (r.type === 'bathroom' && bathTypeSelect === 'combined') || r.type === 'toilet';
@@ -1099,7 +1097,6 @@
           `;
         }
 
-        // Тёплый пол
         html += `
           <div class="warm-floor-box">
             <div class="warm-floor-row">
@@ -1149,17 +1146,14 @@
         matTotal += (item.mat * matMultiplier) * qty;
       }
 
-      // 1. Входная дверь и фоновое укрытие двери + окон
       if (replaceDoor) addCost('door', 1);
       addCost('coverDoor', 1);
       addCost('coverWindow', windowsCount);
 
-      // 2. Межкомнатные двери
       if (interiorDoorsCount > 0) {
         addCost(doorType === 'hidden' ? 'doorHidden' : 'doorStandard', interiorDoorsCount);
       }
 
-      // 3. Инженерные опции и вывоз мусора
       if (waterHeater === 'flow') addCost('heaterFlow', 1);
       if (waterHeater === 'boiler50') addCost('heaterBoiler', 1);
       if (waterFilter) addCost('waterFilter', 1);
@@ -1185,7 +1179,7 @@
 
         if (r.type === 'kitchen') {
           if (r.plumbing.sinkKitchen) {
-            roomPlumbPts += 3; // 2 вода + 1 кан
+            roomPlumbPts += 3;
             addCost('sinkInstall', 1);
           }
           if (r.plumbing.dishwasher) {
@@ -1196,7 +1190,6 @@
             roomPlumbPts += 2;
             addCost('applianceHookup', 1);
           }
-          // На кухне отверстия в фартуке из керамогранита под розетки рабочей зоны (~4 шт)
           if (r.floor === 'porcelain' || calcMode === 'quick') {
             porcelainHoles += 4;
           }
@@ -1204,16 +1197,15 @@
 
         if (r.type === 'bathroom' || r.type === 'toilet') {
           if (r.type === 'bathroom' && r.plumbing.bathType && r.plumbing.bathType !== 'none') {
-            roomPlumbPts += 3; // 2 вода + 1 кан
+            roomPlumbPts += 3;
             if (r.plumbing.bathType === 'bath') addCost('bathInstall', 1);
             if (r.plumbing.bathType === 'showerReady') addCost('showerReady', 1);
             if (r.plumbing.bathType === 'showerTile') addCost('showerTile', 1);
           }
           const showToilet = (r.type === 'bathroom' && bathMode === 'combined') || r.type === 'toilet';
           if (showToilet && r.plumbing.toiletType && r.plumbing.toiletType !== 'none') {
-            roomPlumbPts += 2; // 1 вода + 1 кан
+            roomPlumbPts += 2;
             addCost(r.plumbing.toiletType, 1);
-            // Для инсталляции — ровно 5 отверстий в керамограните
             if (r.plumbing.toiletType === 'toiletInst' && hasPorcelainWall) {
               porcelainHoles += 5;
             }
@@ -1228,7 +1220,7 @@
           }
           if (r.plumbing.fan) {
             addCost('exhaustFan', 1);
-            if (hasPorcelainWall) porcelainHoles += 1; // 1 отверстие для вентилятора
+            if (hasPorcelainWall) porcelainHoles += 1;
           }
           if (r.type === 'bathroom' && r.plumbing.towelRail) {
             addCost('towelRail', 1);
@@ -1238,7 +1230,6 @@
             roomPlumbPts += 2;
             addCost('applianceHookup', 1);
           }
-          // В санузлах отверстия в керамограните под все водорозетки/канализацию и электроточки
           if (hasPorcelainWall) {
             porcelainHoles += roomPlumbPts + (r.sockets || 0);
           }
@@ -1251,13 +1242,13 @@
         const area = parseFloat(document.getElementById('totalArea').value) || 0;
         totalFloorArea = area;
 
-        // Площадь стен исходя из общего периметра квартиры
-        const approxPerimeter = area > 0 ? (4.2 * Math.sqrt(area)) : 0;
-        const wallArea = approxPerimeter * ceilingHeight * WALL_OPENINGS_FACTOR;
+        // Площадь стен с откосами по вашей норме: 52 м² пола при h=2.7 м -> 145 м² стен
+        const wallArea = area * ceilingHeight * QUICK_WALL_FACTOR;
         totalWallArea = wallArea;
 
-        // Периметр под плинтус (минус ~25% на санузлы и дверные проёмы)
-        plinthPerimeter = Math.max(0, approxPerimeter * 0.75 - interiorDoorsCount * 0.9);
+        // Периметр всех помещений ~ wallArea / ceilingHeight, для плинтуса берём ~75% (минус санузлы и проёмы)
+        const totalApproxPerimeter = ceilingHeight > 0 ? (wallArea / ceilingHeight) : 0;
+        plinthPerimeter = Math.max(0, totalApproxPerimeter * 0.75 - interiorDoorsCount * 0.9);
 
         const qWall = document.getElementById('quickWall').value;
         const qFloor = document.getElementById('quickFloor').value;
@@ -1272,7 +1263,6 @@
         addCost(qFloor, area);
         addCost(qCeiling, area);
 
-        // Базовые точки кухни/коридора/с/у + точки добавленных жилых комнат
         const livingSockets = livingRooms.reduce((sum, r) => sum + (r.sockets || 0), 0);
         totalSockets = 19 + livingSockets;
 
@@ -1304,7 +1294,6 @@
           totalWallArea += wArea;
           if (r.floor === 'engboard') hasEngBoard = true;
 
-          // Плинтус ставится во всех сухих комнатах (не в ванной/туалете/балконе)
           if (['living', 'kitchen', 'corridor'].includes(r.type)) {
             plinthPerimeter += Math.max(0, perim - 0.9);
           }
@@ -1333,18 +1322,17 @@
           }
           processRoomPlumbingAndHoles(r, r.wall === 'porcelain');
         });
+        // Добавляем откосы входной двери (~1.5 м²) к общей площади стен
+        if (totalFloorArea > 0) totalWallArea += 1.5;
       }
 
-      // Плинтус по периметру
       if (plinthType === 'pvc') addCost('plinthPvc', plinthPerimeter);
       if (plinthType === 'paint') addCost('plinthPaint', plinthPerimeter);
 
-      // Фоновое укрытие полов при выборе инженерной доски или дверей скрытого монтажа
       if ((hasEngBoard || doorType === 'hidden') && totalFloorArea > 0) {
         addCost('coverFloor', totalFloorArea);
       }
 
-      // Сантехнические точки + штробление + водораздельный узел + отверстия в керамограните
       if (totalPlumbPoints > 0) {
         addCost('plumbPoint', totalPlumbPoints);
         addCost('plumbChase', 1);
@@ -1354,18 +1342,17 @@
         addCost('porcelainHole', porcelainHoles);
       }
 
-      // Детальный расчёт модулей в электрическом щитке (Systeme Electric) + запас
-      let shieldModules = 8; // Вводной 2P (2) + Реле напряжения (2) + Групповые УЗО (4)
-      shieldModules += 2; // Варочная панель (2P)
-      shieldModules += 1; // Духовой шкаф (1P)
-      shieldModules += 2; // Бытовая техника кухни (ПММ, холодильник, СВЧ)
-      shieldModules += splitCount * 1; // На каждый сплит по отдельному автомату
-      shieldModules += warmFloorZones * 1; // На каждый тёплый пол
-      if (waterHeater !== 'none') shieldModules += 2; // На обогреватель воды (диф/2P)
-      shieldModules += 2; // Дифавтомат на розетки и оборудование в ванной
-      shieldModules += Math.max(1, livingRooms.length) + 1; // Отдельные автоматы на розетки комнат и коридора
-      shieldModules += Math.max(2, Math.ceil((livingRooms.length + 2) / 2)); // Автоматы на свет по разным комнатам
-      // Добавляем ~15% запаса модулей и округляем до стандартного корпуса (24 / 36 / 48 / 54)
+      // Расчёт модулей в электрощитке + запас
+      let shieldModules = 8;
+      shieldModules += 2; // Варочная панель
+      shieldModules += 1; // Духовой шкаф
+      shieldModules += 2; // Бытовая техника кухни
+      shieldModules += splitCount * 1;
+      shieldModules += warmFloorZones * 1;
+      if (waterHeater !== 'none') shieldModules += 2;
+      shieldModules += 2; // Дифавтомат на ванную
+      shieldModules += Math.max(1, livingRooms.length) + 1;
+      shieldModules += Math.max(2, Math.ceil((livingRooms.length + 2) / 2));
       const modulesWithReserve = Math.ceil(shieldModules * 1.15);
 
       const junctionBoxes = Math.ceil(totalSockets / 4);
@@ -1379,14 +1366,12 @@
       addCost('panelInstall', 1);
       addCost('panelModule', modulesWithReserve);
 
-      // Расчёт доставки и разгрузки всех материалов (базовый рейс 5500 + 3.5% от объёма материалов)
       const deliveryCost = matTotal > 0 ? (5500 + matTotal * 0.035) : 0;
-
       const grandTotal = workTotal + matTotal + deliveryCost;
 
       const fmt = (n) => Math.round(n).toLocaleString('ru-RU') + ' ₽';
       document.getElementById('resArea').textContent = totalFloorArea.toFixed(1).replace('.0', '') + ' м²';
-      document.getElementById('resWallArea').textContent = totalWallArea.toFixed(1).replace('.0', '') + ' м²';
+      document.getElementById('resWallArea').textContent = Math.round(totalWallArea) + ' м²';
       document.getElementById('resTotal').textContent = fmt(grandTotal);
     }
 
@@ -1404,7 +1389,7 @@
       let lines = [
         `ЗАЯВКА НА РЕМОНТ — КОМАНДА ДОМИ`,
         `Режим расчёта: ${calcMode === 'quick' ? 'По общей площади' : 'По точным размерам комнат'}`,
-        `Площадь пола: ${floorArea} | Площадь стен: ${wallArea} (высота ${h} м)`,
+        `Площадь пола: ${floorArea} | Площадь стен (с откосами): ${wallArea} (высота ${h} м)`,
         `Санузел: ${document.getElementById('bathroomType').value === 'combined' ? 'Совмещённый' : 'Раздельный'}`,
         `Штукатурка / Стяжка от застройщика: ${document.getElementById('hasPlaster').checked ? 'Да' : 'Нет'} / ${document.getElementById('hasScreed').checked ? 'Да' : 'Нет'}`,
         `Межкомнатные двери: ${document.getElementById('interiorDoorsCount').value} шт. (${document.getElementById('doorType').value === 'hidden' ? 'скрытого монтажа' : 'стандартные'})`,
