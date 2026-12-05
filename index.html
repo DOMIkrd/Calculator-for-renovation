@@ -395,7 +395,7 @@
       padding: 12px 16px;
       border-radius: 12px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: 0.2s;
     }
@@ -493,35 +493,9 @@
       padding: 14px;
       font-size: 13.5px;
       white-space: pre-wrap;
-      max-height: 260px;
+      max-height: 310px;
       overflow-y: auto;
       margin-bottom: 16px;
-    }
-
-    .review-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .review-author {
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 4px;
-    }
-
-    .review-meta {
-      font-size: 12px;
-      color: var(--brand);
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .review-text {
-      font-size: 13.5px;
-      color: var(--text);
     }
 
     .hidden {
@@ -543,7 +517,7 @@
 
     <div class="header-actions">
       <a href="https://t.me/DOMIREMRU" target="_blank" rel="noopener noreferrer" class="header-btn">Telegram Канал</a>
-      <button type="button" class="header-btn" onclick="openModal('reviewsModal')">Наши отзывы</button>
+      <a href="https://yandex.ru/profile/-/CXgJqCie" target="_blank" rel="noopener noreferrer" class="header-btn">Наши отзывы</a>
     </div>
   </header>
 
@@ -698,58 +672,23 @@
         <span class="total-val grand" id="resTotal">0 ₽</span>
       </div>
     </div>
-    <button class="btn-order" onclick="openOrderModal()">Заказать ремонт</button>
+    <button class="btn-order" onclick="openOrderModal()">Получить точную смету</button>
   </div>
 
-  <!-- Модальное окно заявки -->
+  <!-- Модальное окно сметы -->
   <div id="orderModal" class="modal-backdrop">
     <div class="modal">
       <div class="modal-header">
-        <h3 style="font-size: 18px;">Заявка на ремонт — Команда Доми</h3>
+        <h3 style="font-size: 18px;">Предварительный расчёт — Команда Доми</h3>
         <button class="modal-close" onclick="closeModal('orderModal')">×</button>
       </div>
       <div class="summary-box" id="orderSummaryText"></div>
-      <div class="grid-2" style="margin-bottom: 14px;">
-        <div class="field">
-          <label>Ваше имя</label>
-          <input type="text" id="clientName" placeholder="Например, Алексей" />
-        </div>
-        <div class="field">
-          <label>Телефон / WhatsApp / MAX</label>
-          <input type="text" id="clientPhone" placeholder="+7 (999) 000-00-00" />
-        </div>
-      </div>
       <div style="margin-bottom: 12px;">
-        <button type="button" class="btn-secondary" style="width: 100%;" onclick="copySummary()">📋 Скопировать состав расчёта</button>
+        <button type="button" class="btn-secondary" style="width: 100%;" onclick="downloadPdf()">Забрать расчет в pdf</button>
       </div>
       <div class="grid-2">
         <button type="button" class="btn-messenger" onclick="sendWhatsApp()">Написать в WhatsApp</button>
         <button type="button" class="btn-messenger" onclick="sendMax()">Написать в MAX</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Модальное окно отзывов -->
-  <div id="reviewsModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 style="font-size: 18px;">Отзывы клиентов — Команда Доми</h3>
-        <button class="modal-close" onclick="closeModal('reviewsModal')">×</button>
-      </div>
-      <div class="review-item">
-        <div class="review-author">Дмитрий и Анна, ЖК «Символ»</div>
-        <div class="review-meta">58 м² · Квартирный ремонт под ключ</div>
-        <div class="review-text">Смета на замере совпала с итогом, по каждому этапу присылали фотоотчёты. Санузел с плиткой и инсталляцией сделали аккуратно и в срок.</div>
-      </div>
-      <div class="review-item">
-        <div class="review-author">Сергей, 2-комнатная квартира</div>
-        <div class="review-meta">52 м² · Квартирный ремонт под ключ</div>
-        <div class="review-text">Помогли разобраться с материалами, убрали всё после этапов работ. Въехали без лишних переделок.</div>
-      </div>
-      <div class="review-item">
-        <div class="review-author">Елена, студия + спальня</div>
-        <div class="review-meta">44 м² · Квартирный ремонт под ключ</div>
-        <div class="review-text">Удобно, что сразу просчитали электрику, двери и плинтусы. Мастера на связи, отвечают по делу.</div>
       </div>
     </div>
   </div>
@@ -1538,7 +1477,7 @@
       const plinthNames = { pvc: 'Белый ПВХ плинтус', paint: 'Плинтус под покраску', none: 'Без плинтуса' };
 
       let lines = [
-        `ЗАЯВКА НА РЕМОНТ — КОМАНДА ДОМИ`,
+        `ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ РЕМОНТА — КОМАНДА ДОМИ`,
         `Режим расчёта: ${calcMode === 'quick' ? 'По общей площади' : 'По точным размерам комнат'}`,
         `Площадь пола: ${floorArea} | Площадь стен (с откосами): ${wallArea} (высота ${h} м)`,
         `Санузел: ${document.getElementById('bathroomType').value === 'combined' ? 'Совмещённый' : 'Раздельный'}`,
@@ -1590,28 +1529,67 @@
       openModal('orderModal');
     }
 
-    function buildClientMessage() {
-      const name = document.getElementById('clientName').value.trim();
-      const phone = document.getElementById('clientPhone').value.trim();
-      const summary = document.getElementById('orderSummaryText').textContent;
-      return `${name ? 'Имя: ' + name + '\n' : ''}${phone ? 'Телефон: ' + phone + '\n\n' : ''}${summary}`;
-    }
+    function downloadPdf() {
+      const summaryText = document.getElementById('orderSummaryText').textContent;
+      const dateStr = new Date().toLocaleDateString('ru-RU');
+      const printWindow = window.open('', '_blank', 'width=820,height=900');
+      if (!printWindow) {
+        alert('Разрешите всплывающие окна в браузере, чтобы сохранить расчёт в PDF.');
+        return;
+      }
 
-    function copySummary() {
-      const text = buildClientMessage();
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Состав заявки скопирован!');
-      });
+      const escapedText = summaryText
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      printWindow.document.write(`<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Расчёт ремонта — Команда Доми</title>
+  <style>
+    @page { size: A4; margin: 16mm 14mm; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+    body { color: #1A1D20; padding: 10px; line-height: 1.5; }
+    .pdf-header { border-bottom: 2px solid #F25C19; padding-bottom: 12px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: center; }
+    .pdf-title { font-size: 18px; font-weight: 700; color: #1A1D20; }
+    .pdf-sub { font-size: 12px; color: #6C757D; }
+    .pdf-body { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 10px; padding: 16px; white-space: pre-wrap; font-size: 13px; }
+    .pdf-footer { margin-top: 18px; font-size: 12px; color: #6C757D; border-top: 1px solid #E5E7EB; padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="pdf-header">
+    <div>
+      <div class="pdf-title">Команда Доми — Ремонт квартир и домов</div>
+      <div class="pdf-sub">Предварительный расчёт стоимости ремонта под ключ</div>
+    </div>
+    <div class="pdf-sub">Дата: ${dateStr}</div>
+  </div>
+  <div class="pdf-body">${escapedText}</div>
+  <div class="pdf-footer">
+    Telegram канал: https://t.me/DOMIREMRU &nbsp;|&nbsp; Отзывы на Яндекс Картах: https://yandex.ru/profile/-/CXgJqCie
+  </div>
+  <script>
+    window.onload = function () {
+      window.focus();
+      window.print();
+    };
+  <\/script>
+</body>
+</html>`);
+      printWindow.document.close();
     }
 
     function sendWhatsApp() {
-      const msg = buildClientMessage();
+      const msg = document.getElementById('orderSummaryText').textContent;
       navigator.clipboard?.writeText(msg).catch(() => {});
-      window.open(`${WHATSAPP_URL}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer');
     }
 
     function sendMax() {
-      const msg = buildClientMessage();
+      const msg = document.getElementById('orderSummaryText').textContent;
       navigator.clipboard?.writeText(msg).catch(() => {});
       window.open(MAX_URL, '_blank', 'noopener,noreferrer');
     }
